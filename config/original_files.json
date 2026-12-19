@@ -1,0 +1,21 @@
+{
+  "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+  "sha256": {
+    "oel_instance.py": "9d7be454581f53712e397f4d517d86d75cecf9b2f51f99af0bc507a7cc2e0784",
+    "grid_230e1f32.npy": "fe88a6f984b04e0bb9cc324e6d9e03db7130f7337c16a9b50ba9735e327d8f4e",
+    "OEL - Autonomous Delivery Agent.pdf": "715145a9d346e1618956cf8185c1609ba2825bedb88ead2089967de5b5277330",
+    "Project - Smart City Delivery Control Tower.pdf": "79bfd6093a0dee1ae648e09c64de5925cad0f78436eeee5bdb7966e47fde0a2e"
+  },
+  "checksum_history": [
+    {
+      "file": "oel_instance.py",
+      "sha256": "56a2dcdcff64ae5c7d9ebe138f70921360fa6b15904f3d562fd91c98f0c09d4b",
+      "description": "Original OEL-only generator inspected during Part A"
+    },
+    {
+      "file": "oel_instance.py",
+      "sha256": "9d7be454581f53712e397f4d517d86d75cecf9b2f51f99af0bc507a7cc2e0784",
+      "description": "Externally supplied instructor replacement with project support; accepted by user on December 19, 2026. Agent did not edit generator. OEL reproduction still verified."
+    }
+  ]
+}

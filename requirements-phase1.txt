@@ -1,0 +1,3 @@
+# Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)
+# Minimal runtime. requirements.txt is the unchanged OEL full-test dependency set.
+numpy>=2.3,<3

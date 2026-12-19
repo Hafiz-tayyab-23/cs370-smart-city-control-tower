@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+  "rules": {
+    "slot_units": 240,
+    "loading_units": 12,
+    "handover_units": 2,
+    "turnaround_units": 24,
+    "horizon_slots": 8,
+    "window_width_slots": 4,
+    "vehicle_capacity": 6,
+    "charging_bays": 1,
+    "service_vehicles_per_slot": 1,
+    "class_percentages": [60, 20, 20],
+    "initial_preloading": true,
+    "reload_within_slot": true
+  }
+}

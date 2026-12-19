@@ -1,0 +1,13 @@
+{
+  "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+  "instance_id": "230e1f32",
+  "grid_size": 23,
+  "terrain_cost": {"road": 3, "grass": 4, "mud": 8, "ford": 9},
+  "obstacle_density": 0.19,
+  "start": [5, 17],
+  "delivery_stops": [[5, 9], [2, 0], [10, 17], [18, 5], [8, 21]],
+  "adversary": "blocker",
+  "slip_probability": 0.22,
+  "adversary_search_depth": 4,
+  "twists": ["rival_steals_parcels", "toll_gates_budget"]
+}

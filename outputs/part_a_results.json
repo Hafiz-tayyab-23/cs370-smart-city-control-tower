@@ -1,0 +1,88 @@
+{
+  "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+  "shape": [
+    23,
+    23
+  ],
+  "dtype": "int64",
+  "python": "3.13.7",
+  "numpy_version": "2.3.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "calls_per_repeat": 1000,
+  "repeats": 7,
+  "seconds_per_call": {
+    "numpy": [
+      1.3270700001157821e-05,
+      1.4239700016332791e-05,
+      1.4716400008182972e-05,
+      1.6929400007938966e-05,
+      1.5462300012586638e-05,
+      1.3700099982088432e-05,
+      1.3296899996930733e-05
+    ],
+    "python_loop": [
+      0.00028381870000157507,
+      0.0003984242999868002,
+      0.0003689662000106182,
+      0.00038064250000752507,
+      0.00036199169998872094,
+      0.0004406017999863252,
+      0.0003074959999939892
+    ]
+  },
+  "median_seconds_per_call": {
+    "numpy": 1.4239700016332791e-05,
+    "python_loop": 0.0003689662000106182
+  },
+  "loop_over_numpy_speedup": 25.91109360361649,
+  "maps_equal": true,
+  "instance_id": "230e1f32",
+  "assumptions": {
+    "source": "Group-defined deterministic OEL assumptions, not generator outputs",
+    "tolls": [
+      {
+        "position": [
+          0,
+          0
+        ],
+        "fee": 2
+      },
+      {
+        "position": [
+          0,
+          1
+        ],
+        "fee": 2
+      },
+      {
+        "position": [
+          0,
+          3
+        ],
+        "fee": 2
+      }
+    ],
+    "initial_budget": 12,
+    "rival_start": [
+      22,
+      18
+    ]
+  },
+  "transition_smoke_check": {
+    "from": [
+      5,
+      17
+    ],
+    "to": [
+      4,
+      17
+    ],
+    "rival_after": [
+      21,
+      18
+    ],
+    "events": [],
+    "travel_cost": 3.0,
+    "budget_after": 12
+  }
+}

@@ -1,0 +1,4 @@
+# Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)
+# Preserve exact inherited bytes, including CRLF: provenance tests use SHA-256.
+* -text whitespace=cr-at-eol
+*.npy binary
