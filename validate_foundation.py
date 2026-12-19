@@ -11,10 +11,11 @@ import unittest
 
 from delivery.grid import ROOT
 from delivery.identity import STAMP
-from control_tower.config import load_city, load_project, verify_preserved_inputs
+from control_tower.config import load_city, load_project
 from control_tower.foundation import initial_snapshot, validate_snapshot
 from control_tower.parcels import generate_parcels
 from control_tower.settings import load_rules
+from tools.foundation_suite import apply_private_pdf_skips, inspect_preserved_inputs
 
 
 def source_preservation() -> dict:
@@ -51,12 +52,18 @@ def main() -> int:
         source_preservation()
         load_rules()
         load_city(load_project())
-        preserved=verify_preserved_inputs()
+        integrity=inspect_preserved_inputs()
+        if integrity.missing_private_pdfs:
+            print('Absent private inputs: '+', '.join(integrity.missing_private_pdfs)+
+                  '. Only explicitly dependency-mapped tests will be skipped.',flush=True)
+        else:
+            print('Both private PDFs present; original integrity tests are enabled.',flush=True)
         for workload in ('normal','stress'):
             manifest=generate_parcels(0,workload)
             validate_snapshot(initial_snapshot(manifest),manifest)
             (output/f'{workload}_day0000.json').write_text(manifest.to_json(),encoding='utf-8')
         suite=unittest.defaultTestLoader.discover(str(ROOT/'tests'))
+        apply_private_pdf_skips(suite,integrity.missing_private_pdfs)
         ids=count_tests(suite)
         legacy={'test_foundation','test_search','test_part_c','test_viva_demo'}
         inherited=sum(name.split('.')[0] in legacy for name in ids)
@@ -65,7 +72,12 @@ def main() -> int:
             result=unittest.TextTestRunner(stream=log,verbosity=2).run(suite)
         summary=dict(group_stamp=STAMP,phase='1.6',tests=result.testsRun,inherited_tests=inherited,
             project_tests=len(ids)-inherited,failures=len(result.failures),errors=len(result.errors),
-            skipped=len(result.skipped),preserved_copied_files=preserved,
+            skipped=len(result.skipped),
+            skip_details=[dict(test=test.id(),reason=reason) for test,reason in result.skipped],
+            passed=result.testsRun-len(result.failures)-len(result.errors)-len(result.skipped),
+            preserved_copied_files=integrity.copied_files_checked,
+            preserved_inputs_checked=integrity.checked_files,
+            missing_private_pdfs=list(integrity.missing_private_pdfs),
             original_oel=source_preservation(),manifest_feasibility='unverified',
             task_algorithms_implemented=False)
         code=0 if result.wasSuccessful() else 1
