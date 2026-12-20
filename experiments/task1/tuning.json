@@ -1,0 +1,1478 @@
+{
+  "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+  "train": [
+    {
+      "name": "initial",
+      "split": "train",
+      "weights": {
+        "delivered": 100,
+        "stolen": 40,
+        "remaining": 20,
+        "safety": 2,
+        "budget": 2,
+        "mobility": 2,
+        "travel": 1,
+        "guide": 8
+      },
+      "rank": [
+        0,
+        0.75,
+        0,
+        -437.0
+      ],
+      "games": [
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 0,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "draw_cutoff",
+          "attempts": 120,
+          "travel_cost": 452.0,
+          "delivered": 2,
+          "slip_events": 23,
+          "waits": 0,
+          "wasted_units": 19.0,
+          "replans_after_slips": 23,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "success",
+            "success"
+          ],
+          "search_stats": {
+            "visited_nodes": 14458,
+            "expanded_nodes": 4958,
+            "evaluated_leaves": 9500,
+            "cutoffs": 2162
+          },
+          "search_runtime_seconds": 3.9260189999768045,
+          "final_state": {
+            "position": [
+              4,
+              12
+            ],
+            "delivered": [
+              0,
+              1
+            ],
+            "stolen": [],
+            "budget": 12,
+            "rival_position": [
+              0,
+              16
+            ]
+          }
+        },
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 1,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "draw_cutoff",
+          "attempts": 120,
+          "travel_cost": 544.0,
+          "delivered": 1,
+          "slip_events": 27,
+          "waits": 0,
+          "wasted_units": 68.0,
+          "replans_after_slips": 27,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "success",
+            "success",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit"
+          ],
+          "search_stats": {
+            "visited_nodes": 13974,
+            "expanded_nodes": 4315,
+            "evaluated_leaves": 9659,
+            "cutoffs": 1433
+          },
+          "search_runtime_seconds": 4.25377059992752,
+          "final_state": {
+            "position": [
+              8,
+              1
+            ],
+            "delivered": [
+              4
+            ],
+            "stolen": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "budget": 12,
+            "rival_position": [
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 2,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "draw_cutoff",
+          "attempts": 120,
+          "travel_cost": 408.0,
+          "delivered": 0,
+          "slip_events": 30,
+          "waits": 0,
+          "wasted_units": 56.0,
+          "replans_after_slips": 30,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit"
+          ],
+          "search_stats": {
+            "visited_nodes": 11943,
+            "expanded_nodes": 3835,
+            "evaluated_leaves": 8108,
+            "cutoffs": 1301
+          },
+          "search_runtime_seconds": 3.845676700293552,
+          "final_state": {
+            "position": [
+              5,
+              17
+            ],
+            "delivered": [],
+            "stolen": [],
+            "budget": 12,
+            "rival_position": [
+              5,
+              18
+            ]
+          }
+        },
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 3,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "draw_cutoff",
+          "attempts": 120,
+          "travel_cost": 344.0,
+          "delivered": 0,
+          "slip_events": 34,
+          "waits": 0,
+          "wasted_units": 47.0,
+          "replans_after_slips": 34,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit"
+          ],
+          "search_stats": {
+            "visited_nodes": 15452,
+            "expanded_nodes": 4858,
+            "evaluated_leaves": 10594,
+            "cutoffs": 1690
+          },
+          "search_runtime_seconds": 4.300384900125209,
+          "final_state": {
+            "position": [
+              6,
+              16
+            ],
+            "delivered": [],
+            "stolen": [],
+            "budget": 12,
+            "rival_position": [
+              6,
+              18
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "split": "train",
+      "weights": {
+        "delivered": 100,
+        "stolen": 30,
+        "remaining": 40,
+        "safety": 1,
+        "budget": 2,
+        "mobility": 2,
+        "travel": 1,
+        "guide": 12
+      },
+      "rank": [
+        0,
+        0.25,
+        -42.25,
+        -282.25
+      ],
+      "games": [
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 0,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "draw_cutoff",
+          "attempts": 120,
+          "travel_cost": 150.0,
+          "delivered": 0,
+          "slip_events": 3,
+          "waits": 79,
+          "wasted_units": 0.0,
+          "replans_after_slips": 3,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit"
+          ],
+          "search_stats": {
+            "visited_nodes": 5862,
+            "expanded_nodes": 2210,
+            "evaluated_leaves": 3652,
+            "cutoffs": 824
+          },
+          "search_runtime_seconds": 1.671610599878477,
+          "final_state": {
+            "position": [
+              3,
+              22
+            ],
+            "delivered": [],
+            "stolen": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "budget": 12,
+            "rival_position": [
+              2,
+              22
+            ]
+          }
+        },
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 1,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "draw_cutoff",
+          "attempts": 120,
+          "travel_cost": 459.0,
+          "delivered": 1,
+          "slip_events": 27,
+          "waits": 0,
+          "wasted_units": 72.0,
+          "replans_after_slips": 27,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit"
+          ],
+          "search_stats": {
+            "visited_nodes": 9717,
+            "expanded_nodes": 3149,
+            "evaluated_leaves": 6568,
+            "cutoffs": 999
+          },
+          "search_runtime_seconds": 2.9942894999985583,
+          "final_state": {
+            "position": [
+              13,
+              8
+            ],
+            "delivered": [
+              4
+            ],
+            "stolen": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "budget": 12,
+            "rival_position": [
+              13,
+              9
+            ]
+          }
+        },
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 2,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "draw_cutoff",
+          "attempts": 120,
+          "travel_cost": 417.0,
+          "delivered": 0,
+          "slip_events": 30,
+          "waits": 0,
+          "wasted_units": 53.0,
+          "replans_after_slips": 30,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit"
+          ],
+          "search_stats": {
+            "visited_nodes": 10521,
+            "expanded_nodes": 3444,
+            "evaluated_leaves": 7077,
+            "cutoffs": 1166
+          },
+          "search_runtime_seconds": 2.5281505001476035,
+          "final_state": {
+            "position": [
+              5,
+              17
+            ],
+            "delivered": [],
+            "stolen": [],
+            "budget": 12,
+            "rival_position": [
+              5,
+              18
+            ]
+          }
+        },
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 3,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "draw_cutoff",
+          "attempts": 120,
+          "travel_cost": 103.0,
+          "delivered": 0,
+          "slip_events": 5,
+          "waits": 90,
+          "wasted_units": 3.0,
+          "replans_after_slips": 5,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "exhausted"
+          ],
+          "search_stats": {
+            "visited_nodes": 4447,
+            "expanded_nodes": 1697,
+            "evaluated_leaves": 2750,
+            "cutoffs": 473
+          },
+          "search_runtime_seconds": 1.3871329998073634,
+          "final_state": {
+            "position": [
+              3,
+              22
+            ],
+            "delivered": [],
+            "stolen": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "budget": 12,
+            "rival_position": [
+              2,
+              22
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "cautious",
+      "split": "train",
+      "weights": {
+        "delivered": 100,
+        "stolen": 60,
+        "remaining": 20,
+        "safety": 6,
+        "budget": 2,
+        "mobility": 2,
+        "travel": 1,
+        "guide": 6
+      },
+      "rank": [
+        0,
+        0.75,
+        0,
+        -398.25
+      ],
+      "games": [
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 0,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "draw_cutoff",
+          "attempts": 120,
+          "travel_cost": 452.0,
+          "delivered": 2,
+          "slip_events": 23,
+          "waits": 0,
+          "wasted_units": 19.0,
+          "replans_after_slips": 23,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "success",
+            "success"
+          ],
+          "search_stats": {
+            "visited_nodes": 14576,
+            "expanded_nodes": 4982,
+            "evaluated_leaves": 9594,
+            "cutoffs": 2164
+          },
+          "search_runtime_seconds": 3.3817909999052063,
+          "final_state": {
+            "position": [
+              4,
+              12
+            ],
+            "delivered": [
+              0,
+              1
+            ],
+            "stolen": [],
+            "budget": 12,
+            "rival_position": [
+              0,
+              16
+            ]
+          }
+        },
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 1,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "draw_cutoff",
+          "attempts": 120,
+          "travel_cost": 402.0,
+          "delivered": 1,
+          "slip_events": 27,
+          "waits": 0,
+          "wasted_units": 83.0,
+          "replans_after_slips": 27,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit"
+          ],
+          "search_stats": {
+            "visited_nodes": 12578,
+            "expanded_nodes": 3977,
+            "evaluated_leaves": 8601,
+            "cutoffs": 1374
+          },
+          "search_runtime_seconds": 2.402657300030114,
+          "final_state": {
+            "position": [
+              11,
+              17
+            ],
+            "delivered": [
+              4
+            ],
+            "stolen": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "budget": 12,
+            "rival_position": [
+              11,
+              16
+            ]
+          }
+        },
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 2,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "draw_cutoff",
+          "attempts": 120,
+          "travel_cost": 395.0,
+          "delivered": 0,
+          "slip_events": 30,
+          "waits": 0,
+          "wasted_units": 51.0,
+          "replans_after_slips": 30,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit"
+          ],
+          "search_stats": {
+            "visited_nodes": 12375,
+            "expanded_nodes": 3928,
+            "evaluated_leaves": 8447,
+            "cutoffs": 1304
+          },
+          "search_runtime_seconds": 2.0362064999935683,
+          "final_state": {
+            "position": [
+              5,
+              17
+            ],
+            "delivered": [],
+            "stolen": [],
+            "budget": 12,
+            "rival_position": [
+              5,
+              18
+            ]
+          }
+        },
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 3,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "draw_cutoff",
+          "attempts": 120,
+          "travel_cost": 344.0,
+          "delivered": 0,
+          "slip_events": 34,
+          "waits": 0,
+          "wasted_units": 47.0,
+          "replans_after_slips": 34,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit"
+          ],
+          "search_stats": {
+            "visited_nodes": 15551,
+            "expanded_nodes": 4802,
+            "evaluated_leaves": 10749,
+            "cutoffs": 1579
+          },
+          "search_runtime_seconds": 2.258379699778743,
+          "final_state": {
+            "position": [
+              6,
+              16
+            ],
+            "delivered": [],
+            "stolen": [],
+            "budget": 12,
+            "rival_position": [
+              6,
+              18
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "name": "cautious",
+      "split": "validation",
+      "weights": {
+        "delivered": 100,
+        "stolen": 60,
+        "remaining": 20,
+        "safety": 6,
+        "budget": 2,
+        "mobility": 2,
+        "travel": 1,
+        "guide": 6
+      },
+      "rank": [
+        1,
+        2,
+        -20.25,
+        -350.75
+      ],
+      "games": [
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 100,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "win",
+          "attempts": 110,
+          "travel_cost": 449.0,
+          "delivered": 5,
+          "slip_events": 18,
+          "waits": 0,
+          "wasted_units": 23.0,
+          "replans_after_slips": 18,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success"
+          ],
+          "search_stats": {
+            "visited_nodes": 10212,
+            "expanded_nodes": 3930,
+            "evaluated_leaves": 6282,
+            "cutoffs": 1806
+          },
+          "search_runtime_seconds": 1.61769630011986,
+          "final_state": {
+            "position": [
+              8,
+              21
+            ],
+            "delivered": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "stolen": [],
+            "budget": 12,
+            "rival_position": [
+              1,
+              22
+            ]
+          }
+        },
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 101,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "draw_cutoff",
+          "attempts": 120,
+          "travel_cost": 165.0,
+          "delivered": 1,
+          "slip_events": 6,
+          "waits": 81,
+          "wasted_units": 4.0,
+          "replans_after_slips": 6,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "exhausted"
+          ],
+          "search_stats": {
+            "visited_nodes": 5717,
+            "expanded_nodes": 2055,
+            "evaluated_leaves": 3662,
+            "cutoffs": 547
+          },
+          "search_runtime_seconds": 0.936699999962002,
+          "final_state": {
+            "position": [
+              13,
+              15
+            ],
+            "delivered": [
+              4
+            ],
+            "stolen": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "budget": 12,
+            "rival_position": [
+              12,
+              15
+            ]
+          }
+        },
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 102,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "draw_cutoff",
+          "attempts": 120,
+          "travel_cost": 373.0,
+          "delivered": 0,
+          "slip_events": 34,
+          "waits": 0,
+          "wasted_units": 86.0,
+          "replans_after_slips": 34,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit"
+          ],
+          "search_stats": {
+            "visited_nodes": 6984,
+            "expanded_nodes": 2449,
+            "evaluated_leaves": 4535,
+            "cutoffs": 726
+          },
+          "search_runtime_seconds": 0.9817611998878419,
+          "final_state": {
+            "position": [
+              1,
+              22
+            ],
+            "delivered": [],
+            "stolen": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "budget": 12,
+            "rival_position": [
+              1,
+              21
+            ]
+          }
+        },
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 103,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "draw_cutoff",
+          "attempts": 120,
+          "travel_cost": 416.0,
+          "delivered": 2,
+          "slip_events": 23,
+          "waits": 0,
+          "wasted_units": 13.0,
+          "replans_after_slips": 23,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit"
+          ],
+          "search_stats": {
+            "visited_nodes": 15708,
+            "expanded_nodes": 5412,
+            "evaluated_leaves": 10296,
+            "cutoffs": 2287
+          },
+          "search_runtime_seconds": 1.7860744999488816,
+          "final_state": {
+            "position": [
+              4,
+              8
+            ],
+            "delivered": [
+              0,
+              1
+            ],
+            "stolen": [],
+            "budget": 12,
+            "rival_position": [
+              1,
+              17
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "initial",
+      "split": "validation",
+      "weights": {
+        "delivered": 100,
+        "stolen": 40,
+        "remaining": 20,
+        "safety": 2,
+        "budget": 2,
+        "mobility": 2,
+        "travel": 1,
+        "guide": 8
+      },
+      "rank": [
+        1,
+        2,
+        -20.25,
+        -357.0
+      ],
+      "games": [
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 100,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "win",
+          "attempts": 110,
+          "travel_cost": 449.0,
+          "delivered": 5,
+          "slip_events": 18,
+          "waits": 0,
+          "wasted_units": 23.0,
+          "replans_after_slips": 18,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success",
+            "success"
+          ],
+          "search_stats": {
+            "visited_nodes": 10249,
+            "expanded_nodes": 3935,
+            "evaluated_leaves": 6314,
+            "cutoffs": 1795
+          },
+          "search_runtime_seconds": 1.1814434999832883,
+          "final_state": {
+            "position": [
+              8,
+              21
+            ],
+            "delivered": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "stolen": [],
+            "budget": 12,
+            "rival_position": [
+              1,
+              22
+            ]
+          }
+        },
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 101,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "draw_cutoff",
+          "attempts": 120,
+          "travel_cost": 165.0,
+          "delivered": 1,
+          "slip_events": 6,
+          "waits": 81,
+          "wasted_units": 4.0,
+          "replans_after_slips": 6,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "exhausted"
+          ],
+          "search_stats": {
+            "visited_nodes": 5693,
+            "expanded_nodes": 2053,
+            "evaluated_leaves": 3640,
+            "cutoffs": 547
+          },
+          "search_runtime_seconds": 0.7821974999387749,
+          "final_state": {
+            "position": [
+              13,
+              15
+            ],
+            "delivered": [
+              4
+            ],
+            "stolen": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "budget": 12,
+            "rival_position": [
+              12,
+              15
+            ]
+          }
+        },
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 102,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "draw_cutoff",
+          "attempts": 120,
+          "travel_cost": 373.0,
+          "delivered": 0,
+          "slip_events": 34,
+          "waits": 0,
+          "wasted_units": 86.0,
+          "replans_after_slips": 34,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit"
+          ],
+          "search_stats": {
+            "visited_nodes": 6984,
+            "expanded_nodes": 2449,
+            "evaluated_leaves": 4535,
+            "cutoffs": 726
+          },
+          "search_runtime_seconds": 0.9978765999549069,
+          "final_state": {
+            "position": [
+              1,
+              22
+            ],
+            "delivered": [],
+            "stolen": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "budget": 12,
+            "rival_position": [
+              1,
+              21
+            ]
+          }
+        },
+        {
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "algorithm": "alpha_beta",
+          "seed_index": 103,
+          "base_seed": 1537985,
+          "depth": 4,
+          "opponent": "alpha_beta",
+          "opponent_depth": 4,
+          "max_attempts": 120,
+          "outcome": "draw_cutoff",
+          "attempts": 120,
+          "travel_cost": 441.0,
+          "delivered": 2,
+          "slip_events": 23,
+          "waits": 0,
+          "wasted_units": 6.0,
+          "replans_after_slips": 23,
+          "planning_statuses": [
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit",
+            "expansion_limit"
+          ],
+          "search_stats": {
+            "visited_nodes": 16133,
+            "expanded_nodes": 5618,
+            "evaluated_leaves": 10515,
+            "cutoffs": 2447
+          },
+          "search_runtime_seconds": 2.0095537001034245,
+          "final_state": {
+            "position": [
+              4,
+              8
+            ],
+            "delivered": [
+              0,
+              1
+            ],
+            "stolen": [],
+            "budget": 12,
+            "rival_position": [
+              1,
+              17
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "selected": "cautious",
+  "heldout_not_used_for_selection": true,
+  "attempt_bound": 120
+}

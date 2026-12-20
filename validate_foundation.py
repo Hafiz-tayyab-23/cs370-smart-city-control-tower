@@ -79,7 +79,7 @@ def main() -> int:
             preserved_inputs_checked=integrity.checked_files,
             missing_private_pdfs=list(integrity.missing_private_pdfs),
             original_oel=source_preservation(),manifest_feasibility='unverified',
-            task_algorithms_implemented=False)
+            task_algorithms_implemented=(ROOT/'control_tower/adversarial/search.py').is_file())
         code=0 if result.wasSuccessful() else 1
     except (ValueError,OSError) as error:
         summary=dict(group_stamp=STAMP,phase='1.6',error=str(error))

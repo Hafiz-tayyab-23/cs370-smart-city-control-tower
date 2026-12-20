@@ -1,0 +1,137 @@
+{
+  "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+  "foundation": "5e8c2f439950365fe455580e3cb55732c9428e5c",
+  "source_hashes": {
+    "control_tower/adversarial/evaluation.py": "afbe5518b524527e5dae46ae72a84315a91aa5a1e0b48a54912b1bc2a0654cf4",
+    "control_tower/adversarial/execution.py": "3a07f9155824871ec3cab4699869a57dce5841cc7014fd9830eb9dab0c6cdc89",
+    "control_tower/adversarial/game.py": "3966a77bd3eef53cdd71d0fee0147450ffac4a5f3efe42740c61f44d6798b64f",
+    "control_tower/adversarial/rules.py": "a3142a4ada9608c7273c593d97dc115c2b7609b1fe2a0295641cfde6a6890101",
+    "control_tower/adversarial/search.py": "d327a9fdf7500ddf843e4b6b9b70ba3532cef3b9c3aabf39c226e8f48f488cfb",
+    "control_tower/adversarial/service.py": "4b9fd6e832b091f72f6d5f0184b909fbd48d919b527266a7801b3d86b7964713",
+    "control_tower/adversarial/__init__.py": "77d4c14a5f6e8b52e17a24a17f0c7599cd55f3d36a1a78b916f58a2c844261b3"
+  },
+  "base_seed": 1537985,
+  "selected_candidate": "cautious",
+  "scenario": "Original five-stop single vehicle, actual MIN Alpha-Beta depth4 with fixed initial weights; slips .22",
+  "heldout_seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    1029
+  ],
+  "paired_trajectories_equal": true,
+  "rows": [
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "algorithm": "minimax",
+      "n": 30,
+      "rates": {
+        "win": {
+          "count": 14,
+          "rate": 0.4666666666666667,
+          "wilson95": [
+            0.30232388907699753,
+            0.638577003801267
+          ]
+        },
+        "loss": {
+          "count": 0,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.11351339317396876
+          ]
+        },
+        "draw_cutoff": {
+          "count": 16,
+          "rate": 0.5333333333333333,
+          "wilson95": [
+            0.36142299619873297,
+            0.6976761109230025
+          ]
+        }
+      },
+      "mean_delivered": 2.9,
+      "mean_travel_cost": 690.0,
+      "mean_slips": 38.166666666666664,
+      "mean_replans": 38.166666666666664,
+      "planning_status_counts": {
+        "expansion_limit": 899,
+        "success": 276
+      },
+      "mean_expanded": 9565.833333333334,
+      "mean_search_runtime_seconds": 8.448765103332699
+    },
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "algorithm": "alpha_beta",
+      "n": 30,
+      "rates": {
+        "win": {
+          "count": 14,
+          "rate": 0.4666666666666667,
+          "wilson95": [
+            0.30232388907699753,
+            0.638577003801267
+          ]
+        },
+        "loss": {
+          "count": 0,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.11351339317396876
+          ]
+        },
+        "draw_cutoff": {
+          "count": 16,
+          "rate": 0.5333333333333333,
+          "wilson95": [
+            0.36142299619873297,
+            0.6976761109230025
+          ]
+        }
+      },
+      "mean_delivered": 2.9,
+      "mean_travel_cost": 690.0,
+      "mean_slips": 38.166666666666664,
+      "mean_replans": 38.166666666666664,
+      "planning_status_counts": {
+        "expansion_limit": 899,
+        "success": 276
+      },
+      "mean_expanded": 6386.733333333334,
+      "mean_search_runtime_seconds": 4.051791133340642
+    }
+  ],
+  "wall_seconds": 249.67904489999637,
+  "execution_mode": "resume invocation only; four-process held-out pairs; isolated benchmarks retained",
+  "draw_definition": "200-attempt experimental cutoff, not a theoretical draw",
+  "replanning": "Full OEL State; 2000-expansion cap/60-second guard for advice only; incomplete advice recorded, no adversarial cutoff"
+}
