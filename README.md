@@ -1,93 +1,125 @@
-# Smart City Delivery Control Tower ? integrated Tasks 1?4
+# Smart City Delivery Control Tower
 
-Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)
+**CS-370 Artificial Intelligence | NUST | December 2026**
 
-Real CSP allocation, budget-aware routing, Bayesian inference, shared-rival execution and a local dashboard are connected on `feature/final-integration`. This is an honestly documented research prototype: whole workloads are not reliably physically feasible, and the dispatcher is deterministic command mode. There is no configured LLM. The repository remains private; teammate branches and main are preserved.
+An integrated, reproducible delivery simulation for a **23 × 23 city**, combining adversarial search, constraint-based fleet scheduling, Bayesian delay inference, and a discrete-event operations dashboard.
 
-## Install and launch
+**Team:** Hafiz Muhammad Tayyab Zia (501652) · Mursaleen Ahmad (534907) · Eesha Siddiqui (501426)
 
-Tested on Python 3.13.7 / Windows with pgmpy 1.1.2. Python 3.11?3.14 is the intended dependency range; only 3.13 was tested in this pass.
+> **Research prototype, not a production dispatch system.** All 30 experimental days have pending parcels; the Bayesian observations are synthetic; and the dispatcher uses validated deterministic commands, **not an LLM**. The project reports these limitations rather than claiming guaranteed delivery or statistically established improvement.
+
+## Quick start
+
+From the repository root, with **Python 3.13** (the version used for the final validation):
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-project.txt
-.\.venv\Scripts\python.exe -B -m control_tower.run_all serve
-```
-
-Open **http://127.0.0.1:8765**. The frontend needs no build or external service. On other platforms use `.venv/bin/python`.
-
-The rubric-required Streamlit interface is also available and runs the same
-simulation engine, dispatcher and Bayesian model:
-
-```powershell
 .\.venv\Scripts\python.exe -m streamlit run control_tower/dashboard/streamlit_app.py
 ```
 
-It shows the city map and traveled routes, fleet schedule, rival, seeded
-Bayesian delay posteriors, deterministic dispatcher and saved experiment data.
-See [the demonstration guide](docs/demo_guide.md) for a concise walkthrough
-and likely instructor questions.
+Open the local URL printed by Streamlit (usually **http://localhost:8501**).
 
-- Select **C0**, **C1**, or **C2**, choose the rival policy and press **Reset scenario**.
-- **Run / Pause / Resume / Step** operate actual events. Seed and day determine reproducible inputs.
-- C1 uses Task 2 backtracking CSP on rolling depot inventory. C2 adds Task 3 spatial BN costs.
-- Select **Alpha-Beta** to use the real Task 1 four-ply shared-rival replies used in the paired comparison. The reference blocker remains the original C0 default.
-- The C2 **Bayesian risk** checkbox displays actual inferred probabilities from explicitly synthetic observations.
-- Fleet, parcel ledger, event filters and charts read the authoritative simulator state.
-- **Analytics ? Load saved results** shows all configurations, pending deliveries and 95% intervals.
-- Stress requires **nominal** execution and disruptions unchecked. It is an assignment/physical stress test, not a guarantee of successful service.
+If dependencies are already installed in your active Python environment, simply run:
 
-## Reproduce execution and results
+```powershell
+python -m streamlit run control_tower/dashboard/streamlit_app.py
+```
 
-The single complete reproduction command is:
+**Alternative operations dashboard** (custom HTTP interface, backed by the same simulation services):
+
+```powershell
+python -B -m control_tower.run_all serve
+```
+
+Open **http://127.0.0.1:8765**. The HTTP and Streamlit dashboards are alternative frontends; they should not be used to control the same in-memory simulation concurrently.
+
+On macOS/Linux, replace `.\.venv\Scripts\python.exe` with `.venv/bin/python`. The final dependency validation was performed on Windows/Python 3.13; other platforms have not been independently verified.
+
+## What the system implements
+
+| Component | Implementation |
+|---|---|
+| **Task 1 — Adversarial search** | From-scratch Minimax and Alpha-Beta, depth comparisons, shared rival blocking/theft, evaluation features, slips and replanning |
+| **Task 2 — Fleet CSP** | Backtracking, grouped MRV, forward checking, min-conflicts, capabilities, persistent cargo, depot bookings, time windows, physical route construction and independent replay validation |
+| **Task 3 — Bayesian risk** | Six-node Bayesian Network, CPTs estimated from 2,000 seeded synthetic observations, pgmpy exact inference, from-scratch rejection sampling and risk-aware routing |
+| **Task 4 — Integration** | C0/C1/C2 daily simulations, rolling CSP rescheduling, event traces, real parcel handovers, disruption handling, dashboard and validated dispatcher tools |
+
+The city uses **three vehicles**, capacity **six parcels each**, **57 initial parcels** and **five rush parcels** during a simulated day. It includes one depot service bay, toll budgets, a shared rival and the assigned disruptions: rush arrivals, rival swarm and depot outage.
+
+### Dashboard and demonstration
+
+The rubric-required **Streamlit interface** shows the city map, routes, vehicles, rival, fleet schedule, Bayesian risk values, saved experiments and dispatcher. It uses the existing simulation services rather than a separate mock engine.
+
+For a guided live demonstration, see **[docs/demo_guide.md](docs/demo_guide.md)**. The suggested sequence covers a normal day, a disrupted day, a dispatcher request, and a technical walkthrough.
+
+In the interface, choose **C0**, **C1** or **C2**, set the seed/day and rival policy, then **Reset scenario**. Use the available run/step controls to advance real events. C1 performs rolling CSP allocation; C2 adds Bayesian route-cost weighting.
+
+## Reproduce the experiments
+
+**One-command reproduction of the final submission artifacts:**
 
 ```powershell
 python -B tools/build_submission.py --reuse-task1
 ```
 
-It rebuilds the assignment-level CSP, Bayesian inference, paired fleet runs,
-dispatcher evidence, regression validation, figures and report, then audits the
-saved artifacts. This explicit mode retains the regression-audited held-out
-Task 1 games; omit `--reuse-task1` to rerun that additional experiment too.
+This rebuilds the CSP, Bayesian, paired fleet, dispatcher, validation, figures and report artifacts while retaining the original regression-audited **60 held-out Task 1 games**. To rerun the complete Task 1 experiment as well, omit `--reuse-task1`:
 
 ```powershell
-# Original C0 nominal regression: 57 delivered/on time, terrain cost 2694
-python -B -m control_tower.run_all simulate --nominal --configuration C0 --output outputs/control_tower/day0.json
-# Full physical CSP forecast: returns incomplete truthfully for day 0
-python -B -m control_tower.run_all schedule --configuration C1 --nominal --output experiments/final/physical_day0.json
-# All 30 stochastic days, paired day/seed, real Alpha-Beta rival, all disruptions
-python -B -m control_tower.run_all compare --days 10 --output experiments/final/comparison.json
-# Original assignment-level methods and stress benchmark (36 runs)
-python -B -m control_tower.experiments.task2_csp_comparison --days 3 --seeds 5
-# Learned CPTs, 2,000 observations, exact/sampling queries and actual route change
-python -B -m control_tower.risk.experiments --output experiments/final/risk
-# Ten schema/service cases; manually mapped, NOT an LLM evaluation
-python -B tools/evaluate_dispatcher.py
-# Complete inherited + Tasks 1?4 regression suite and input integrity
-python -B validate_foundation.py
-# Measured figures and nine-page report from saved results
-python -B tools/render_submission.py
+python -B tools/build_submission.py
 ```
 
-`python -B tools/build_submission.py` runs the complete reproduction pipeline, including the original Task 1 experiment. `--reuse-task1` explicitly reuses its regression-audited 60 held-out games while re-running the complete search benchmarks; that is the mode used in this final pass. These commands may take several minutes. Hardware timings vary; counts and seeded trajectories are the reproducible comparisons. See [submission files](submission/README.md) and [full semantics and limitations](docs/final_integration.md).
+Run the full regression suite separately:
 
-## Measured findings
+```powershell
+python -B validate_foundation.py
+```
 
-Ten paired days per configuration include all failures to complete. Five rush arrivals make **62 requested parcels per day**. Every one of the 30 days has pending parcels; no incomplete day was dropped. Student-t 95% intervals and paired differences are in `experiments/final/comparison.json` and `.csv`.
+Other useful entry points:
+
+```powershell
+# C0 nominal regression
+python -B -m control_tower.run_all simulate --nominal --configuration C0 --output outputs/control_tower/day0.json
+
+# Physical CSP day-0 forecast (may report incomplete)
+python -B -m control_tower.run_all schedule --configuration C1 --nominal --output experiments/final/physical_day0.json
+
+# Ten paired seeded days per configuration
+python -B -m control_tower.run_all compare --days 10 --output experiments/final/comparison.json
+
+# Task 2 assignment-level CSP comparison
+python -B -m control_tower.experiments.task2_csp_comparison --days 3 --seeds 5
+
+# Task 3 CPTs, inference, sampling and route-change evidence
+python -B -m control_tower.risk.experiments --output experiments/final/risk
+
+# Dispatcher schema and service validation
+python -B tools/evaluate_dispatcher.py
+```
+
+The original OEL runner and inherited requirements remain unchanged. Install **requirements-project.txt** for the integrated application.
+
+## Measured C0/C1/C2 results
+
+**Ten paired seeded days per configuration**, including incomplete days. Each day has 62 requests after rush arrivals.
 
 | Configuration | Mean on-time rate | Mean completion rate | Mean terrain cost | Mean interceptions |
 |---|---:|---:|---:|---:|
-| C0 | 26.94% | 41.94% | 2175.4 | 33.4 |
-| C1 | 25.48% | 30.48% | 1910.9 | 30.5 |
-| C2 | 30.16% | 35.48% | 2028.3 | 23.6 |
+| **C0 — baseline** | 26.94% | 41.94% | 2175.4 | 33.4 |
+| **C1 — CSP** | 25.48% | 30.48% | 1910.9 | 30.5 |
+| **C2 — CSP + Bayesian risk** | 30.16% | 35.48% | 2028.3 | 23.6 |
 
-C1 underperforms C0 on service. All paired on-time difference intervals include zero. Lower cost alone is not an efficiency claim when less work is delivered. C1/C2 each encounter five live allocation cutoffs and 35 partial-allocation events over ten days. These remain in the statistics.
+**Interpretation:** C2 has the highest observed mean on-time rate and lowest interceptions, but **all paired on-time 95% confidence intervals include zero**. The experiment does **not** establish a statistically clear improvement. Lower terrain cost is not necessarily better when fewer deliveries are completed.
 
-Task 2 assignment-only stress results remain 0/3 backtracking candidates at the 50,000-attempt cap and 10/15 min-conflicts candidates. Those candidates are **UNVERIFIED**, never physical certificates. The full nominal day-0 physical CSP forecast delivers 47/57, with 41 on time, and is **incomplete**. An independently replayed small remaining-stock schedule does pass the VALID path in tests.
+The full nominal day-0 CSP physical forecast completes **47/57** parcels (**41 on time**), leaving **10 pending**. Assignment-only CSP candidates are not physical feasibility certificates. Stress backtracking reaches its 50,000-attempt cap in all three runs; min-conflicts produces 10/15 candidates, all requiring physical verification.
 
-Task 3 exact rainy/rush delay probability is 0.509764. Rejection sampling at 1,000/100,000 proposals accepts 107/9,994 and estimates 0.448598/0.510406. A real unchanged-city route changes on day 1: terrain time 106 ? 107, with the same BN objective improving 129.3731 ? 128.7621. This changes the objective, not physical travel time, and does not prove fleet-wide benefit.
+Task 3 reports `P(delay=yes | weather=rain, rush_hour=yes) = 0.509764`. The 1,000/100,000-proposal rejection samplers accept 107/9,994 samples and estimate 0.448598/0.510406 respectively. A reproducible city route changes under the Bayesian objective, but this does not demonstrate a fleet-wide service improvement.
+
+Full tables, 95% intervals, paired differences, CSV/JSON outputs, and all **30 event traces** are in **[experiments/final/](experiments/final/)**.
 
 ## Dispatcher
+
+The dashboard supports four validated deterministic tools:
 
 ```text
 plan_route V0 5 9
@@ -96,29 +128,37 @@ reschedule
 query_risk weather=rain rush_hour=yes
 ```
 
-Each tool executes real services and validates arguments. Unknown vehicles/tools, extra fields, invalid coordinates, zero/oversized event counts and invalid BN domains are rejected. Ordinary natural language is not parsed by an LLM. No API credentials were found; tool-selection accuracy and LLM hallucination rates are unmeasured. The ten request cases explicitly use manual mappings and include expected validation failures.
+Commands invoke real routing, event simulation, live CSP refresh and Bayesian inference services. Invalid identifiers, coordinates, unsupported commands and invalid probability evidence are rejected. **Unrestricted natural language and LLM tool selection are not implemented**; the ten mapped command tests are service/validation tests, not an LLM accuracy benchmark.
 
-## Integrity and fresh checkouts
+## Tests and integrity
 
-The final local suite has 252 passes, zero failures/errors/skips, with all 277 files in the original sibling OEL directory byte-unchanged. The frozen `control_tower/contracts.py`, `interfaces.py` and `shared.py`, inherited `delivery/`, root OEL runners and `requirements.txt` are untouched. The project adds `requirements-project.txt`; never edit inherited requirements to install the integrated dependencies.
+- **252 passed** in the reported final local regression suite.
+- **250 passed, two documented private-PDF-dependent skips** in the clean-checkout validation.
+- **30** C0/C1/C2 day traces and associated intervals audited.
+- **277 original OEL files** and frozen shared contracts preserved.
+- Streamlit rendering and dispatcher checks passed; the Streamlit server returned HTTP 200 in the final smoke test.
 
-Private handouts stay ignored. On a checkout without them, `validate_foundation.py` skips exactly the two documented PDF-dependent cases and still verifies every available preserved input. Missing PDFs are not passes. Test logs and fresh-install details are in `experiments/final/`. No academic PDF or credential should be force-added.
+These are recorded validation results, not guarantees for every operating system or future dependency version. The repository is **private**; private course handouts and credentials are intentionally excluded.
 
-## Important limits
+## Report, evidence and submission
 
-- Nominal physical replay assumes a frozen shared rival; it is not a stochastic whole-day certificate.
-- Coarse CSP allocation can be physically poor. Execution preserves pending and late parcels rather than claiming feasibility.
-- Rolling rescheduling preserves existing in-flight actions and reserved batches; it does not optimize a full fleet event graph. The frozen snapshot contract lacks in-flight availability fields.
-- BN training and weather/traffic/sensor/vehicle observations are synthetic, not real city calibration. Risk is used as a routing objective; no stochastic BN-driven travel delays are manufactured.
-- The fleet Task 1 adapter projects a focal five-stop game for shared rival replies; it is not a full-fleet adversarial optimizer.
-- The final pass re-runs search benchmarks but retains the original 30 paired held-out Task 1 games per algorithm. Their source hashes, outcomes, Wilson intervals and accounting are regression-audited.
+| Artifact | Location |
+|---|---|
+| **Final nine-page IEEE-style report** | [submission/final_report.pdf](submission/final_report.pdf) |
+| Editable report | [submission/report.md](submission/report.md) |
+| Submission artifact index | [submission/README.md](submission/README.md) |
+| Live demo guide | [docs/demo_guide.md](docs/demo_guide.md) |
+| Integration decisions and limitations | [docs/final_integration.md](docs/final_integration.md) |
+| Experimental results and traces | [experiments/final/](experiments/final/) |
+| Actual dashboard screenshots | [docs/assets/](docs/assets/) |
 
-## Optional real-browser validation
+## Limitations and responsible use
 
-```powershell
-python -m pip install -r requirements-ui-test.txt
-# Start the server first, then (Microsoft Edge installed):
-python -B tools/preview_control_tower.py
-```
+- Full-workload physical feasibility is **not guaranteed**. Every paired simulation day leaves parcels pending; bounded CSP repairs can return partial allocations.
+- Nominal replay assumes a frozen rival. Actual execution may diverge because of theft and slips.
+- Bayesian training and sensor observations are **synthetic**, not calibrated against real city or driver data. The risk objective does not manufacture stochastic travel delays.
+- The Task 1 fleet adapter uses a focal five-stop adversarial projection, not full-fleet game optimization.
+- The dispatcher is deterministic command mode; there is **no configured LLM** or evaluated language-model hallucination rate.
+- Real-world deployment would require safety validation, destination-level fairness monitoring, calibrated data, audit logs, access controls and human oversight.
 
-The three screenshots in `docs/assets/` are actual C2 browser captures. The report is [submission/final_report.pdf](submission/final_report.pdf), with editable Markdown and a Python renderer. Historical foundation and Task 4 documents describe earlier phases; `docs/final_integration.md` supersedes their old provider-availability statements.
+See the final report for the full methodology, statistical uncertainty and ethics discussion.
