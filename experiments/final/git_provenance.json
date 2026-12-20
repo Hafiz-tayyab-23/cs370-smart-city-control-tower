@@ -1,0 +1,11 @@
+{
+  "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+  "code_commit": "f8cf6d5600685a409f0f7c9b919cb687d62c2e8b",
+  "branch": "feature/final-integration",
+  "integration_base": "7777b9f",
+  "task2": "ca727c7",
+  "task3": "0399ae9",
+  "task1": "8c05383",
+  "main": "dd32f20",
+  "note": "Code commit excludes later submission/documentation artifact commit; comparison records executed source hashes plus disclosed validator/CLI-only post-export fixes."
+}

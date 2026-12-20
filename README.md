@@ -1,123 +1,101 @@
-# Smart City Delivery Control Tower — Task 1
+# Smart City Delivery Control Tower ? integrated Tasks 1?4
 
 Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)
 
-The Phase 1.6 foundation is preserved. Task 1 now supplies standalone original-stop adversarial search, WAIT, external slips, full-state replanning and reproducible experiments. Fleet scheduling, Bayesian inference, the daily simulator and dashboard are not implemented.
+Real CSP allocation, budget-aware routing, Bayesian inference, shared-rival execution and a local dashboard are connected on `feature/final-integration`. This is an honestly documented research prototype: whole workloads are not reliably physically feasible, and the dispatcher is deterministic command mode. There is no configured LLM. The repository remains private; teammate branches and main are preserved.
 
-Private GitHub repository: `Hafiz-tayyab-23/cs370-smart-city-control-tower`. Repository contents and exclusions are described in [docs/repository_contents.md](docs/repository_contents.md).
+## Install and launch
 
-## Task 1 reproduction
-
-```powershell
-python -B -X utf8 tools/run_task1.py
-python -B -X utf8 validate_foundation.py
-```
-
-The experiment command runs isolated complete searches at depths 2/4/6, small train/validation weight experiments and 30 held-out paired games PER algorithm at depth 4. Held-out pairs use four worker processes; the isolated benchmark is collected before them. `--resume-heldout` resumes only an existing compatible checkpoint, retaining the frozen tuning selection and benchmark data. It does not skip required seeds or select favorable games.
-
-Report-ready JSON/CSV/Markdown and the comparison figure live in `experiments/task1/`. Compressed raw traces are regenerable local artifacts in ignored `outputs/task1/traces/`. See [docs/task1_design.md](docs/task1_design.md) for semantics, counting conventions, confidence intervals and limitations. `draw_cutoff` means unfinished after 200 movement attempts, not a proven draw or a search timeout. The game is the original five-stop, single-vehicle OEL model, not the 57/104-parcel fleet simulation.
-
-Use Python 3.10+. Install the unchanged full inherited test requirements:
+Tested on Python 3.13.7 / Windows with pgmpy 1.1.2. Python 3.11?3.14 is the intended dependency range; only 3.13 was tested in this pass.
 
 ```powershell
-python -m pip install -r requirements.txt
-python -B -X utf8 validate_foundation.py
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-project.txt
+.\.venv\Scripts\python.exe -B -m control_tower.run_all serve
 ```
 
-The command validates the assigned generator/city, approved shared rules and all available preserved inputs; generates stamped day-0 normal/stress manifests; discovers every inherited and project test; and writes outputs/foundation/validation.json and tests.txt. Only the exact private-PDF-dependent cases described below are explicitly skipped when their required handouts are absent. Generated manifests remain feasibility=unverified. No network/model credentials are required. requirements-phase1.txt contains the minimal runtime NumPy dependency. Legacy run_all.py reproduces OEL work; run_phase1.py remains the earlier strict foundation runner.
+Open **http://127.0.0.1:8765**. The frontend needs no build or external service. On other platforms use `.venv/bin/python`.
 
-Read docs/simulation_spec.md, docs/modeling_decisions.md and docs/team_interfaces.md for approved semantics, exact ports and unresolved blockers. docs/feasibility_audit.md records historical conditional measurements; its hand-built certificates do not validate generated workloads.
+- Select **C0**, **C1**, or **C2**, choose the rival policy and press **Reset scenario**.
+- **Run / Pause / Resume / Step** operate actual events. Seed and day determine reproducible inputs.
+- C1 uses Task 2 backtracking CSP on rolling depot inventory. C2 adds Task 3 spatial BN costs.
+- Select **Alpha-Beta** to use the real Task 1 four-ply shared-rival replies used in the paired comparison. The reference blocker remains the original C0 default.
+- The C2 **Bayesian risk** checkbox displays actual inferred probabilities from explicitly synthetic observations.
+- Fleet, parcel ledger, event filters and charts read the authoritative simulator state.
+- **Analytics ? Load saved results** shows all configurations, pending deliveries and 95% intervals.
+- Stress requires **nominal** execution and disruptions unchecked. It is an assignment/physical stress test, not a guarantee of successful service.
+
+## Reproduce execution and results
+
+```powershell
+# Original C0 nominal regression: 57 delivered/on time, terrain cost 2694
+python -B -m control_tower.run_all simulate --nominal --configuration C0 --output outputs/control_tower/day0.json
+# Full physical CSP forecast: returns incomplete truthfully for day 0
+python -B -m control_tower.run_all schedule --configuration C1 --nominal --output experiments/final/physical_day0.json
+# All 30 stochastic days, paired day/seed, real Alpha-Beta rival, all disruptions
+python -B -m control_tower.run_all compare --days 10 --output experiments/final/comparison.json
+# Original assignment-level methods and stress benchmark (36 runs)
+python -B -m control_tower.experiments.task2_csp_comparison --days 3 --seeds 5
+# Learned CPTs, 2,000 observations, exact/sampling queries and actual route change
+python -B -m control_tower.risk.experiments --output experiments/final/risk
+# Ten schema/service cases; manually mapped, NOT an LLM evaluation
+python -B tools/evaluate_dispatcher.py
+# Complete inherited + Tasks 1?4 regression suite and input integrity
+python -B validate_foundation.py
+# Measured figures and nine-page report from saved results
+python -B tools/render_submission.py
+```
+
+`python -B tools/build_submission.py` runs the complete reproduction pipeline, including the original Task 1 experiment. `--reuse-task1` explicitly reuses its regression-audited 60 held-out games while re-running the complete search benchmarks; that is the mode used in this final pass. These commands may take several minutes. Hardware timings vary; counts and seeded trajectories are the reproducible comparisons. See [submission files](submission/README.md) and [full semantics and limitations](docs/final_integration.md).
+
+## Measured findings
+
+Ten paired days per configuration include all failures to complete. Five rush arrivals make **62 requested parcels per day**. Every one of the 30 days has pending parcels; no incomplete day was dropped. Student-t 95% intervals and paired differences are in `experiments/final/comparison.json` and `.csv`.
+
+| Configuration | Mean on-time rate | Mean completion rate | Mean terrain cost | Mean interceptions |
+|---|---:|---:|---:|---:|
+| C0 | 26.94% | 41.94% | 2175.4 | 33.4 |
+| C1 | 25.48% | 30.48% | 1910.9 | 30.5 |
+| C2 | 30.16% | 35.48% | 2028.3 | 23.6 |
+
+C1 underperforms C0 on service. All paired on-time difference intervals include zero. Lower cost alone is not an efficiency claim when less work is delivered. C1/C2 each encounter five live allocation cutoffs and 35 partial-allocation events over ten days. These remain in the statistics.
+
+Task 2 assignment-only stress results remain 0/3 backtracking candidates at the 50,000-attempt cap and 10/15 min-conflicts candidates. Those candidates are **UNVERIFIED**, never physical certificates. The full nominal day-0 physical CSP forecast delivers 47/57, with 41 on time, and is **incomplete**. An independently replayed small remaining-stock schedule does pass the VALID path in tests.
+
+Task 3 exact rainy/rush delay probability is 0.509764. Rejection sampling at 1,000/100,000 proposals accepts 107/9,994 and estimates 0.448598/0.510406. A real unchanged-city route changes on day 1: terrain time 106 ? 107, with the same BN objective improving 129.3731 ? 128.7621. This changes the objective, not physical travel time, and does not prove fleet-wide benefit.
+
+## Dispatcher
 
 ```text
-config/                    Assigned metadata + simulation_rules.json
-control_tower/
-  settings.py              Approved units and configuration validation
-  parcels.py               Deterministic parcels-v1 and isolated RNG streams
-  shared.py                Immutable inventory, route and schedule records
-  interfaces.py            Protocols for future teammate implementations
-  foundation.py            Snapshot, trip mapping and booking validation adapters
-  contracts.py             Backward-compatible Phase 1 records
-  planning/                Existing OEL wrapper + future routing port
-  adversarial/ scheduling/ risk/ simulation/   Public protocol re-exports
-  dispatcher/ dashboard/ experiments/         Reserved future packages
-delivery/                  Byte-preserved inherited OEL implementation
-tests/                     Inherited and new automated checks
-tools/audit_feasibility.py  Historical measurement utility, not a CSP solver
-validate_foundation.py     Phase 1.6 validation command
-outputs/                   Historical measurements and validation artifacts
-docs/                      Shared specification and interfaces
+plan_route V0 5 9
+simulate 20
+reschedule
+query_risk weather=rain rush_hour=yes
 ```
 
-## Fresh-clone validation and private PDFs
+Each tool executes real services and validates arguments. Unknown vehicles/tools, extra fields, invalid coordinates, zero/oversized event counts and invalid BN domains are rejected. Ordinary natural language is not parsed by an LLM. No API credentials were found; tool-selection accuracy and LLM hallucination rates are unmeasured. The ten request cases explicitly use manual mappings and include expected validation failures.
 
-A clean clone can run the canonical command above without any academic PDFs. The project-local runner (`tools/foundation_suite.py`) records explicit unittest skips for only these exact dependencies:
+## Integrity and fresh checkouts
 
-| Test | Required private files |
-|---|---|
-| `test_foundation.GridTests.test_original_files_unchanged` (inherited) | Both academic PDFs |
-| `test_project.ProjectTests.test_original_inputs` (project) | OEL PDF only |
+The final local suite has 252 passes, zero failures/errors/skips, with all 277 files in the original sibling OEL directory byte-unchanged. The frozen `control_tower/contracts.py`, `interfaces.py` and `shared.py`, inherited `delivery/`, root OEL runners and `requirements.txt` are untouched. The project adds `requirements-project.txt`; never edit inherited requirements to install the integrated dependencies.
 
-Other tests that read PDFs generate their own temporary reports and run normally. The inherited test source, original checksum manifests and strict `verify_preserved_inputs()` function are unchanged. The runner never mocks checksums or fills in fake PDFs. Its always-on integrity guard verifies every non-PDF input and any PDF that is present, including when the other handout is missing. Missing/modified non-PDF inputs and corrupted, unreadable or non-file PDFs cause failure, not a skip. Raw unittest discovery and legacy runners remain strict; use `validate_foundation.py` for the documented fresh-clone policy.
+Private handouts stay ignored. On a checkout without them, `validate_foundation.py` skips exactly the two documented PDF-dependent cases and still verifies every available preserved input. Missing PDFs are not passes. Test logs and fresh-install details are in `experiments/final/`. No academic PDF or credential should be force-added.
 
-With Tasks 1 and 4 included, the canonical command discovers **210 tests: 88 inherited and 122 project**:
+## Important limits
 
-| Local handouts | Passed | Skipped | Failures/errors |
-|---|---:|---:|---:|
-| Both present and intact | 210 | 0 | 0 |
-| Neither present (clean clone) | 208 | 2 | 0 |
-| Only OEL PDF present and intact | 209 | 1 | 0 |
-| Only project PDF present and intact | 208 | 2 | 0 |
+- Nominal physical replay assumes a frozen shared rival; it is not a stochastic whole-day certificate.
+- Coarse CSP allocation can be physically poor. Execution preserves pending and late parcels rather than claiming feasibility.
+- Rolling rescheduling preserves existing in-flight actions and reserved batches; it does not optimize a full fleet event graph. The frozen snapshot contract lacks in-flight availability fields.
+- BN training and weather/traffic/sensor/vehicle observations are synthetic, not real city calibration. Risk is used as a routing objective; no stochastic BN-driven travel delays are manufactured.
+- The fleet Task 1 adapter projects a focal five-stop game for shared rival replies; it is not a full-fleet adversarial optimizer.
+- The final pass re-runs search benchmarks but retains the original 30 paired held-out Task 1 games per algorithm. Their source hashes, outcomes, Wilson intervals and accounting are regression-audited.
 
-The first two scenarios are validated with full runs; partial-presence and tampering scenarios have isolated regression coverage. `validation.json` includes missing filenames, checked-file counts, passed/skipped counts, and exact skip IDs/reasons. Skipped checks are never reported as passes. Nominal workload feasibility remains unverified regardless of test success.
-
-To enable the original integrity checks, obtain the handouts privately from an authorized team source and place these exact files in the project root:
-
-- `OEL - Autonomous Delivery Agent.pdf`
-- `Project - Smart City Delivery Control Tower.pdf`
-
-Their expected SHA-256 values are in `config/original_files.json`. Rerun the canonical command: when the required files are present, the original test methods run normally without wrapping or replacement. PDFs stay ignored; do not force-add them. `config/oel_source_snapshot.json` is a local-only inventory for verifying the sibling OEL when available; a fresh clone does not require that sibling repository.
-
-The original foundation inventory has 125 tests; Task 1 adds 48 tests and Task 4 adds 37. Absence of both handouts still produces exactly the two named skips. All 277 original OEL files remain unchanged. Task 4 work is isolated on feature/control-tower-integration; Tasks 2 and 3 remain separate teammate responsibilities.
-# Task 4: local operations control tower
-
-Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)
-
-Launch the actual fleet simulation and dashboard from the repository root:
+## Optional real-browser validation
 
 ```powershell
-python -B -X utf8 -m control_tower.run_all serve
-```
-
-Open **http://127.0.0.1:8765**. Run/Pause/Resume/Step operate the event engine.
-Reset applies seed/day, algorithm, workload, execution and disruption changes.
-Stress requires nominal execution with disruptions unchecked. Select vehicles,
-inspect planned/actual routes, filter events, inspect the parcel ledger, and use
-the validated dispatcher commands. The server is a single local shared session;
-playback progresses while the dashboard is open. No frontend build is required.
-
-**Availability:** C0 is real earliest-deadline fleet dispatch with budget-aware
-routes, actual movement/slips, shared rival/theft, depot recovery and finite
-service bookings. Task 1 reference, Minimax and Alpha-Beta policies are connected.
-Task 2 CSP and Task 3 Bayesian implementations are absent; C1/C2, CSP rescheduling
-and inferred risk are blocked. The dispatcher is explicitly deterministic command
-mode, not an LLM. No substitute algorithms or fake probabilities are presented.
-
-```powershell
-# Nominal day, all actual events and the final ledger
-python -B -X utf8 -m control_tower.run_all simulate --nominal --output outputs/control_tower/day0.json
-# 104-parcel nominal stress baseline (not a CSP feasibility certificate)
-python -B -X utf8 -m control_tower.run_all simulate --nominal --stress --output outputs/control_tower/stress.json
-# Ten real C0 days; C1/C2 report blocked, never fabricated comparisons
-python -B -X utf8 -m control_tower.run_all compare --days 10 --output experiments/control_tower/baseline.json
-# Foundation, inherited OEL, Task 1 and Task 4 tests
-python -B -X utf8 validate_foundation.py
-# Optional browser QA with installed Microsoft Edge, server running
 python -m pip install -r requirements-ui-test.txt
-python -B -X utf8 tools/preview_control_tower.py
+# Start the server first, then (Microsoft Edge installed):
+python -B tools/preview_control_tower.py
 ```
 
-The original root `run_all.py` remains byte-preserved. Task4's orchestrator is
-`control_tower/run_all.py`. Runtime uses the foundation requirements; Playwright
-is optional testing tooling only. All experiments keep failed/pending days.
-See [Task 4 semantics and integration blockers](docs/task4_integration.md) and
-[actual browser screenshot](docs/assets/control-tower-operations.png).
+The three screenshots in `docs/assets/` are actual C2 browser captures. The report is [submission/final_report.pdf](submission/final_report.pdf), with editable Markdown and a Python renderer. Historical foundation and Task 4 documents describe earlier phases; `docs/final_integration.md` supersedes their old provider-availability statements.

@@ -1,0 +1,46 @@
+{
+  "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+  "passed": true,
+  "checks": [
+    {
+      "configuration": "C0",
+      "metrics": {
+        "requested": 62,
+        "delivered": 11,
+        "on_time": 2,
+        "pending": 51,
+        "route_cost": 1584.0,
+        "interceptions": 64,
+        "slips": 73
+      },
+      "matches": true
+    },
+    {
+      "configuration": "C1",
+      "metrics": {
+        "requested": 62,
+        "delivered": 2,
+        "on_time": 2,
+        "pending": 60,
+        "route_cost": 888.0,
+        "interceptions": 64,
+        "slips": 34
+      },
+      "matches": true
+    },
+    {
+      "configuration": "C2",
+      "metrics": {
+        "requested": 62,
+        "delivered": 23,
+        "on_time": 19,
+        "pending": 39,
+        "route_cost": 1908.0,
+        "interceptions": 23,
+        "slips": 94
+      },
+      "matches": true
+    }
+  ],
+  "environment": "fresh requirements-project.txt install"
+}

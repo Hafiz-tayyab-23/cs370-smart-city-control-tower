@@ -52,7 +52,13 @@ def main():
         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
         browser.close()
     assert not errors, errors
-    print(json.dumps({'browser':'Microsoft Edge headless','page_errors':errors,'grid_cells':529,'screenshots':3,'team':'Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)'}))
+    result={'browser':'Microsoft Edge headless','page_errors':errors,'grid_cells':529,'screenshots':3,
+            'configuration':'C2','rival':'alpha_beta','risk_overlay':True,
+            'group_stamp':'Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)'}
+    output=ROOT/'experiments/final/browser_validation.json'
+    output.parent.mkdir(parents=True,exist_ok=True)
+    output.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(result))
 
 
 if __name__=='__main__':main()

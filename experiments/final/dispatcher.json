@@ -1,0 +1,361 @@
+{
+  "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+  "mode": "deterministic command mode; manual mappings, no LLM evaluation",
+  "llm_configured": false,
+  "tool_selection_accuracy": null,
+  "argument_hallucinations": null,
+  "cases": [
+    {
+      "user_request": "Plan V0 to stop at 5,9",
+      "manual_command": "plan_route V0 5 9",
+      "expected_ok": true,
+      "matched_expectation": true,
+      "request": {
+        "tool": "plan_route",
+        "arguments": {
+          "vehicle_id": "V0",
+          "destination": [
+            5,
+            9
+          ]
+        }
+      },
+      "response": {
+        "ok": true,
+        "mode": "deterministic command tool",
+        "tool": "plan_route",
+        "result": {
+          "status": "success",
+          "world_revision": 5,
+          "start_state": {
+            "position": [
+              5,
+              17
+            ],
+            "delivered": [],
+            "stolen": [],
+            "budget": 12,
+            "rival_position": [
+              22,
+              18
+            ]
+          },
+          "route": [
+            [
+              5,
+              17
+            ],
+            [
+              4,
+              17
+            ],
+            [
+              4,
+              16
+            ],
+            [
+              4,
+              15
+            ],
+            [
+              3,
+              15
+            ],
+            [
+              3,
+              14
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              5,
+              9
+            ]
+          ],
+          "end_state": {
+            "position": [
+              5,
+              9
+            ],
+            "delivered": [],
+            "stolen": [],
+            "budget": 12,
+            "rival_position": [
+              22,
+              18
+            ]
+          },
+          "base_cost": 59.0,
+          "weighted_cost": 64.06446555195393,
+          "travel_units": 59,
+          "risk_model_revision": "bn-risk-v1",
+          "reason": "",
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+          "assumption": "Nominal frozen rival; actual arrivals and handovers revalidated"
+        },
+        "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)"
+      }
+    },
+    {
+      "user_request": "What is rainy rush-hour delay risk?",
+      "manual_command": "query_risk weather=rain rush_hour=yes",
+      "expected_ok": true,
+      "matched_expectation": true,
+      "request": {
+        "tool": "query_risk",
+        "arguments": {
+          "evidence": {
+            "weather": "rain",
+            "rush_hour": "yes"
+          }
+        }
+      },
+      "response": {
+        "ok": true,
+        "mode": "deterministic command tool",
+        "tool": "query_risk",
+        "result": {
+          "query": {
+            "evidence": [
+              [
+                "rush_hour",
+                "yes"
+              ],
+              [
+                "weather",
+                "rain"
+              ]
+            ],
+            "method": "exact",
+            "model_revision": "bn-risk-v1",
+            "samples": null
+          },
+          "estimate": {
+            "probability_delay": 0.5097643944593925,
+            "evidence": [
+              [
+                "rush_hour",
+                "yes"
+              ],
+              [
+                "weather",
+                "rain"
+              ]
+            ]
+          },
+          "accepted_samples": null,
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)"
+        },
+        "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)"
+      }
+    },
+    {
+      "user_request": "Advance 20 simulation events",
+      "manual_command": "simulate 20",
+      "expected_ok": true,
+      "matched_expectation": true,
+      "request": {
+        "tool": "simulate",
+        "arguments": {
+          "events": 20
+        }
+      },
+      "response": {
+        "ok": true,
+        "mode": "deterministic command tool",
+        "tool": "simulate",
+        "result": {
+          "requested": 57,
+          "delivered": 0,
+          "pending": 57,
+          "on_time": 0,
+          "on_time_rate": 0.0,
+          "route_cost": 21.0,
+          "interceptions": 0,
+          "slips": 1,
+          "utilization": 1.0
+        },
+        "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)"
+      }
+    },
+    {
+      "user_request": "Reschedule the actual inventory now",
+      "manual_command": "reschedule",
+      "expected_ok": true,
+      "matched_expectation": true,
+      "request": {
+        "tool": "reschedule",
+        "arguments": {}
+      },
+      "response": {
+        "ok": true,
+        "mode": "deterministic command tool",
+        "tool": "reschedule",
+        "result": {
+          "policy": "live CSP",
+          "solver_runs": [
+            {
+              "tick": 12,
+              "status": "assigned",
+              "attempts": 47,
+              "runtime_seconds": 0.029271200008224696,
+              "pending": [],
+              "source": "Task 2 backtracking/MRV/forward checking"
+            }
+          ]
+        },
+        "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)"
+      }
+    },
+    {
+      "user_request": "Estimate risk with a failed sensor",
+      "manual_command": "query_risk sensor_outage=yes",
+      "expected_ok": true,
+      "matched_expectation": true,
+      "request": {
+        "tool": "query_risk",
+        "arguments": {
+          "evidence": {
+            "sensor_outage": "yes"
+          }
+        }
+      },
+      "response": {
+        "ok": true,
+        "mode": "deterministic command tool",
+        "tool": "query_risk",
+        "result": {
+          "query": {
+            "evidence": [
+              [
+                "sensor_outage",
+                "yes"
+              ]
+            ],
+            "method": "exact",
+            "model_revision": "bn-risk-v1",
+            "samples": null
+          },
+          "estimate": {
+            "probability_delay": 0.5206211090892618,
+            "evidence": [
+              [
+                "sensor_outage",
+                "yes"
+              ]
+            ]
+          },
+          "accepted_samples": null,
+          "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)"
+        },
+        "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)"
+      }
+    },
+    {
+      "user_request": "Use nonexistent vehicle V9",
+      "manual_command": "plan_route V9 5 9",
+      "expected_ok": false,
+      "matched_expectation": true,
+      "request": {
+        "tool": "plan_route",
+        "arguments": {
+          "vehicle_id": "V9",
+          "destination": [
+            5,
+            9
+          ]
+        }
+      },
+      "response": {
+        "ok": false,
+        "mode": "deterministic command tool",
+        "error": "Valid vehicle ID and integer [row, column] required",
+        "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)"
+      }
+    },
+    {
+      "user_request": "Run zero events",
+      "manual_command": "simulate 0",
+      "expected_ok": false,
+      "matched_expectation": true,
+      "request": {
+        "tool": "simulate",
+        "arguments": {
+          "events": 0
+        }
+      },
+      "response": {
+        "ok": false,
+        "mode": "deterministic command tool",
+        "error": "events must be between 1 and 500",
+        "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)"
+      }
+    },
+    {
+      "user_request": "Estimate snow risk outside the BN domain",
+      "manual_command": "query_risk weather=snow",
+      "expected_ok": false,
+      "matched_expectation": true,
+      "request": {
+        "tool": "query_risk",
+        "arguments": {
+          "evidence": {
+            "weather": "snow"
+          }
+        }
+      },
+      "response": {
+        "ok": false,
+        "mode": "deterministic command tool",
+        "error": "Invalid value 'snow' for node 'weather'; expected one of ('clear', 'rain')",
+        "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)"
+      }
+    },
+    {
+      "user_request": "Invent a fifth tool",
+      "manual_command": "teleport V0 5 9",
+      "expected_ok": false,
+      "matched_expectation": true,
+      "request": null,
+      "response": {
+        "ok": false,
+        "error": "Commands: plan_route V0 5 9 | simulate 20 | reschedule | query_risk weather=rain"
+      }
+    },
+    {
+      "user_request": "Please make all parcels arrive on time",
+      "manual_command": "Please make all parcels arrive on time",
+      "expected_ok": false,
+      "matched_expectation": true,
+      "request": null,
+      "response": {
+        "ok": false,
+        "error": "Commands: plan_route V0 5 9 | simulate 20 | reschedule | query_risk weather=rain"
+      }
+    }
+  ],
+  "matched": 10,
+  "total": 10
+}

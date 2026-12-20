@@ -1,0 +1,1145 @@
+{
+  "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+  "found": true,
+  "tried": 49,
+  "day": 1,
+  "tick": 0,
+  "vehicle_id": "V0",
+  "weather": "rain",
+  "vehicle_condition": "good",
+  "base": {
+    "status": "success",
+    "world_revision": 0,
+    "start_state": {
+      "position": [
+        5,
+        17
+      ],
+      "delivered": [],
+      "stolen": [],
+      "budget": 12,
+      "rival_position": [
+        22,
+        18
+      ]
+    },
+    "route": [
+      [
+        5,
+        17
+      ],
+      [
+        5,
+        18
+      ],
+      [
+        6,
+        18
+      ],
+      [
+        7,
+        18
+      ],
+      [
+        8,
+        18
+      ],
+      [
+        9,
+        18
+      ],
+      [
+        10,
+        18
+      ],
+      [
+        10,
+        17
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        10,
+        15
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        13,
+        11
+      ],
+      [
+        14,
+        11
+      ],
+      [
+        14,
+        10
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        16,
+        10
+      ],
+      [
+        16,
+        9
+      ],
+      [
+        16,
+        8
+      ],
+      [
+        16,
+        7
+      ],
+      [
+        16,
+        6
+      ],
+      [
+        17,
+        6
+      ],
+      [
+        17,
+        5
+      ],
+      [
+        18,
+        5
+      ]
+    ],
+    "end_state": {
+      "position": [
+        18,
+        5
+      ],
+      "delivered": [],
+      "stolen": [],
+      "budget": 12,
+      "rival_position": [
+        22,
+        18
+      ]
+    },
+    "base_cost": 106.0,
+    "weighted_cost": 106.0,
+    "travel_units": 106,
+    "risk_model_revision": null,
+    "reason": "",
+    "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)"
+  },
+  "risk_aware": {
+    "status": "success",
+    "world_revision": 0,
+    "start_state": {
+      "position": [
+        5,
+        17
+      ],
+      "delivered": [],
+      "stolen": [],
+      "budget": 12,
+      "rival_position": [
+        22,
+        18
+      ]
+    },
+    "route": [
+      [
+        5,
+        17
+      ],
+      [
+        5,
+        18
+      ],
+      [
+        6,
+        18
+      ],
+      [
+        7,
+        18
+      ],
+      [
+        8,
+        18
+      ],
+      [
+        9,
+        18
+      ],
+      [
+        10,
+        18
+      ],
+      [
+        10,
+        17
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        11,
+        16
+      ],
+      [
+        12,
+        16
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        13,
+        11
+      ],
+      [
+        14,
+        11
+      ],
+      [
+        14,
+        10
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        16,
+        10
+      ],
+      [
+        16,
+        9
+      ],
+      [
+        16,
+        8
+      ],
+      [
+        16,
+        7
+      ],
+      [
+        16,
+        6
+      ],
+      [
+        17,
+        6
+      ],
+      [
+        17,
+        5
+      ],
+      [
+        18,
+        5
+      ]
+    ],
+    "end_state": {
+      "position": [
+        18,
+        5
+      ],
+      "delivered": [],
+      "stolen": [],
+      "budget": 12,
+      "rival_position": [
+        22,
+        18
+      ]
+    },
+    "base_cost": 107.0,
+    "weighted_cost": 128.76207705737428,
+    "travel_units": 107,
+    "risk_model_revision": "bn-risk-v1",
+    "reason": "",
+    "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)"
+  },
+  "base_route_weighted_cost": 129.3730818481917,
+  "road_evidence": [
+    {
+      "cell": [
+        5,
+        17
+      ],
+      "evidence": [
+        [
+          "congestion",
+          "low"
+        ],
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.043583535108958835
+    },
+    {
+      "cell": [
+        5,
+        18
+      ],
+      "evidence": [
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "yes"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.5175185782547747
+    },
+    {
+      "cell": [
+        6,
+        18
+      ],
+      "evidence": [
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.24306250716857605
+    },
+    {
+      "cell": [
+        7,
+        18
+      ],
+      "evidence": [
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.24306250716857605
+    },
+    {
+      "cell": [
+        8,
+        18
+      ],
+      "evidence": [
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.24306250716857605
+    },
+    {
+      "cell": [
+        9,
+        18
+      ],
+      "evidence": [
+        [
+          "congestion",
+          "low"
+        ],
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.043583535108958835
+    },
+    {
+      "cell": [
+        10,
+        14
+      ],
+      "evidence": [
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "yes"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.5175185782547747
+    },
+    {
+      "cell": [
+        10,
+        15
+      ],
+      "evidence": [
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "yes"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.5175185782547747
+    },
+    {
+      "cell": [
+        10,
+        16
+      ],
+      "evidence": [
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.24306250716857605
+    },
+    {
+      "cell": [
+        10,
+        17
+      ],
+      "evidence": [
+        [
+          "congestion",
+          "low"
+        ],
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.043583535108958835
+    },
+    {
+      "cell": [
+        10,
+        18
+      ],
+      "evidence": [
+        [
+          "congestion",
+          "low"
+        ],
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.043583535108958835
+    },
+    {
+      "cell": [
+        11,
+        14
+      ],
+      "evidence": [
+        [
+          "congestion",
+          "low"
+        ],
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.043583535108958835
+    },
+    {
+      "cell": [
+        11,
+        16
+      ],
+      "evidence": [
+        [
+          "congestion",
+          "low"
+        ],
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.043583535108958835
+    },
+    {
+      "cell": [
+        12,
+        13
+      ],
+      "evidence": [
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.24306250716857605
+    },
+    {
+      "cell": [
+        12,
+        14
+      ],
+      "evidence": [
+        [
+          "congestion",
+          "low"
+        ],
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.043583535108958835
+    },
+    {
+      "cell": [
+        12,
+        15
+      ],
+      "evidence": [
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.24306250716857605
+    },
+    {
+      "cell": [
+        12,
+        16
+      ],
+      "evidence": [
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.24306250716857605
+    },
+    {
+      "cell": [
+        13,
+        11
+      ],
+      "evidence": [
+        [
+          "congestion",
+          "low"
+        ],
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.043583535108958835
+    },
+    {
+      "cell": [
+        13,
+        12
+      ],
+      "evidence": [
+        [
+          "congestion",
+          "low"
+        ],
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.043583535108958835
+    },
+    {
+      "cell": [
+        13,
+        13
+      ],
+      "evidence": [
+        [
+          "congestion",
+          "low"
+        ],
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.043583535108958835
+    },
+    {
+      "cell": [
+        14,
+        10
+      ],
+      "evidence": [
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.24306250716857605
+    },
+    {
+      "cell": [
+        14,
+        11
+      ],
+      "evidence": [
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.24306250716857605
+    },
+    {
+      "cell": [
+        15,
+        10
+      ],
+      "evidence": [
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "yes"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.5175185782547747
+    },
+    {
+      "cell": [
+        16,
+        6
+      ],
+      "evidence": [
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "yes"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.5175185782547747
+    },
+    {
+      "cell": [
+        16,
+        7
+      ],
+      "evidence": [
+        [
+          "congestion",
+          "low"
+        ],
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.043583535108958835
+    },
+    {
+      "cell": [
+        16,
+        8
+      ],
+      "evidence": [
+        [
+          "congestion",
+          "low"
+        ],
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.043583535108958835
+    },
+    {
+      "cell": [
+        16,
+        9
+      ],
+      "evidence": [
+        [
+          "congestion",
+          "low"
+        ],
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.043583535108958835
+    },
+    {
+      "cell": [
+        16,
+        10
+      ],
+      "evidence": [
+        [
+          "congestion",
+          "low"
+        ],
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.043583535108958835
+    },
+    {
+      "cell": [
+        17,
+        5
+      ],
+      "evidence": [
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.24306250716857605
+    },
+    {
+      "cell": [
+        17,
+        6
+      ],
+      "evidence": [
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "yes"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.5175185782547747
+    },
+    {
+      "cell": [
+        18,
+        5
+      ],
+      "evidence": [
+        [
+          "rush_hour",
+          "no"
+        ],
+        [
+          "sensor_outage",
+          "no"
+        ],
+        [
+          "vehicle_condition",
+          "good"
+        ],
+        [
+          "weather",
+          "rain"
+        ]
+      ],
+      "probability": 0.24306250716857605
+    }
+  ],
+  "interpretation": "Actual Dijkstra route selection; physical duration is terrain cost, not weighted risk cost"
+}
