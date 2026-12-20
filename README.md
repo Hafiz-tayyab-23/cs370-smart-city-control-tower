@@ -16,6 +16,18 @@ python -m venv .venv
 
 Open **http://127.0.0.1:8765**. The frontend needs no build or external service. On other platforms use `.venv/bin/python`.
 
+The rubric-required Streamlit interface is also available and runs the same
+simulation engine, dispatcher and Bayesian model:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run control_tower/dashboard/streamlit_app.py
+```
+
+It shows the city map and traveled routes, fleet schedule, rival, seeded
+Bayesian delay posteriors, deterministic dispatcher and saved experiment data.
+See [the demonstration guide](docs/demo_guide.md) for a concise walkthrough
+and likely instructor questions.
+
 - Select **C0**, **C1**, or **C2**, choose the rival policy and press **Reset scenario**.
 - **Run / Pause / Resume / Step** operate actual events. Seed and day determine reproducible inputs.
 - C1 uses Task 2 backtracking CSP on rolling depot inventory. C2 adds Task 3 spatial BN costs.
@@ -26,6 +38,17 @@ Open **http://127.0.0.1:8765**. The frontend needs no build or external service.
 - Stress requires **nominal** execution and disruptions unchecked. It is an assignment/physical stress test, not a guarantee of successful service.
 
 ## Reproduce execution and results
+
+The single complete reproduction command is:
+
+```powershell
+python -B tools/build_submission.py --reuse-task1
+```
+
+It rebuilds the assignment-level CSP, Bayesian inference, paired fleet runs,
+dispatcher evidence, regression validation, figures and report, then audits the
+saved artifacts. This explicit mode retains the regression-audited held-out
+Task 1 games; omit `--reuse-task1` to rerun that additional experiment too.
 
 ```powershell
 # Original C0 nominal regression: 57 delivered/on time, terrain cost 2694

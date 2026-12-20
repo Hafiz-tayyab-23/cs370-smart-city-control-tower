@@ -17,12 +17,12 @@
     "experiments/final/physical_day0.json": "ca3166275696a4c7148f52f4e4526013bc19e62e72292b32323ff4fee0a50a32",
     "experiments/final/results.md": "0f4fb37c853b4ff0f4fe27b5eeb2dfbfb3efc20fb9327ab2a3a5c29f6deab3eb",
     "experiments/final/task1_benchmarks.json": "2879bd6bc562e37935c4a80c46b44e643dcdb9d98d3f69e6b84ccbf7ad452589",
-    "experiments/final/figures/bn_graph.png": "a0a184573d12afba249f144237ec4fe927d08f75b855d276089e8eabaf098a15",
-    "experiments/final/figures/comparison.png": "a45fd7a6f3a59e5a349a9cd5a6b3bcd061efdd3805f91cb70fa4b9efdecf1f33",
-    "experiments/final/figures/csp_comparison.png": "44b7acad8a8ec882bed2fdd9d741511e46a71e8b81f28fc6348f1a1bcbb35f7a",
-    "experiments/final/figures/paired_differences.png": "e733f16f9d55ef5a0f778737a3de4ae3e22705ba9d27d8d73115b90347109fee",
-    "experiments/final/figures/risk_routes.png": "1cf263b6436f199d6831a6eb7c4773d15e83ef15055e9715866ff2f75c1b208e",
-    "experiments/final/figures/task1_nodes.png": "0563b08c0e79cff5e5aa7448ef7913d51bc3930700c3a4f5f042735b7d7ca07a",
+    "experiments/final/figures/bn_graph.png": "c290ef0d5ee20c9133543e7a841a6f13f87f755564963685ebdfa1c3721db247",
+    "experiments/final/figures/comparison.png": "81b16c9ce8e41ecde9eb904913d66be627eec2b4ce040ac4f67a4f60e3b2bfc6",
+    "experiments/final/figures/csp_comparison.png": "31e2428898b12a8a543dbb60cee934a8bea46514590202c4c4d40ad42f288315",
+    "experiments/final/figures/paired_differences.png": "fda98a7634fb91afb378470c4f9728e3f52a6f2693715cea2b26422450f8d10b",
+    "experiments/final/figures/risk_routes.png": "c985d9031db2f85ad463345eac6ad08b6e6f6fd531c407a17aa597a700d61738",
+    "experiments/final/figures/task1_nodes.png": "da1dfe9626392cff49f5c384779b4026a95a1fa7100fc148b9e6d2ccd3540a1e",
     "experiments/final/risk/cpts.csv": "afbdf51add59a642df011a8785346efdc40b7ffda50b507e065ad8ea092b09e8",
     "experiments/final/risk/observations.csv": "8b611d6468c82e86d9801c9d4f47035e6f9f8df588076051488f89ee52454cae",
     "experiments/final/risk/route_comparison.json": "58cb5019f9b35a259fa58e0884151c52cee9a60ad613d3f5006f344302958806",
@@ -57,9 +57,9 @@
     "experiments/final/traces/C2_day07.json.gz": "1d3e3e40bde37c8bacde0835cd5ed6e05434f6d2a1975a3994d5b9e7ece98ed7",
     "experiments/final/traces/C2_day08.json.gz": "f0f623abf572ce9a6760ef103b7782093a1af6ae7d8a0fd5329f2a44ef29b398",
     "experiments/final/traces/C2_day09.json.gz": "de269e4ffc93859497a1f7d593631499e35a7e695e30e140bc5139ae3c3ace32",
-    "submission/final_report.pdf": "81f1434a65ad0d9f843899092d06cc6d36e1226c64c6320834d2259afec0fb17",
+    "submission/final_report.pdf": "28ceb56c7bd6f333dda8f5dcd1788e210febc29d56ffd8cc2ca8f3755821d64c",
     "submission/PR_DESCRIPTION.md": "b0c27197d6e3d6d3585f3882ea5734f1c201ab541148179cb0418eef85583acf",
-    "submission/README.md": "e00d26cc781b53a88ecb002b6e38ec4c9a35ec60065bc1f8d4900b087a3aae83",
-    "submission/report.md": "3bb94165a4b3f2a5ca9d0e7862ad7a216f3cd3fdb90c25d47a1feeca654820c5"
+    "submission/README.md": "316d009fa6ddba9ebb2282f1e95bacd775bc9be3a2a5247dc8120e68375f0a77",
+    "submission/report.md": "f6c290ef33e1cecb314e613758234d17bdb052909f83be70b324ef91d26debb2"
   }
 }

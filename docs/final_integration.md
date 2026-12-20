@@ -24,7 +24,7 @@ Mid-day public scheduling operates at the supplied snapshot decision boundary. T
 
 ## Risk semantics
 
-The original six-node graph, estimated CPTs, exact inference, explaining away and custom rejection sampler are preserved. `requirements-project.txt` declares pgmpy 1.1.2 without changing the inherited requirements. Direct inference helpers also validate evidence; invalid observed-target values no longer bypass validation.
+The original six-node graph, estimated CPTs, exact inference, explaining away and custom rejection sampler are preserved. `requirements-project.txt` declares pgmpy 1.1.2 and Streamlit without changing inherited requirements. Direct inference helpers also validate evidence; invalid observed-target values no longer bypass validation.
 
 `risk/context.py` generates seeded synthetic weather, vehicle condition and road sensor status from the isolated CAUSES stream. Rush slots are 2,3,5,6. Functioning sensors observe high congestion on mud/ford in rush and low congestion on ordinary road outside rush; otherwise congestion is latent. Failed sensors leave congestion unobserved. Every probability comes from pgmpy exact inference on learned tables, with caching by evidence. No substituted terrain constant is called a Bayesian probability.
 
@@ -40,7 +40,7 @@ The final mean on-time rates are C0 26.94%, C1 25.48%, C2 30.16%. Corresponding 
 
 ## Dispatcher, dashboard and remaining blockers
 
-The dashboard preserves its dark design and uses real state, C0/C1/C2 controls, risk overlay, playback and saved comparison results. Its three screenshots were captured in an actual Edge browser with C2 and Alpha-Beta selected. Four schema-validated commands call real routing, simulation, CSP rescheduling and BN query services.
+The existing HTTP dashboard preserves its dark design and uses real state, C0/C1/C2 controls, risk overlay, playback and saved comparison results. The Streamlit presentation is a thin view over the same Tower engine, routing, dispatcher, BN inference and saved comparison artifact; it does not duplicate simulation behavior. Launch it with `python -m streamlit run control_tower/dashboard/streamlit_app.py`. Its three HTTP dashboard screenshots were captured in an actual Edge browser with C2 and Alpha-Beta selected. Four schema-validated commands call real routing, simulation, CSP rescheduling and BN query services.
 
 No LLM API credentials were present. Ten natural-language intentions have manually written command mappings, including expected rejections. These exercise services and validation, not model tool selection. LLM wrong-tool and hallucination rates are intentionally null. A real provider/key, constrained tool-call integration and separate natural-language evaluation remain required to complete the LLM portion of Task 4.
 

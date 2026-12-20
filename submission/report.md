@@ -25,7 +25,7 @@ The heap orders disruptions before arrivals, then service and handover events, s
 | Allocation | Task 2 CSP plus explicit partial allocations |
 | Execution | Single clock, inventory, bay and rival |
 | Risk | Estimated CPTs and pgmpy exact inference |
-| Interface | Local HTTP dashboard; validated command tools |
+| Interface | HTTP + Streamlit views; validated command tools |
 
 ## III. Task 1: adversarial search
 
@@ -211,7 +211,7 @@ All paired on-time difference intervals include zero. With only ten days and lar
 
 ![Fig. 7. Actual C2 dashboard screenshot; no mock simulation data.](../docs/assets/control-tower-operations.png)
 
-The preserved dark dashboard displays the real event engine, fleet positions, inventory, bookings, route cost, actual progress and Bayesian overlay. Configuration, rival algorithm, seed, day and execution controls apply on Reset. Run, Pause, Resume and Step advance the same authoritative state used by the tools. Browser QA used headless Microsoft Edge: 529 grid cells, three vehicles, real playback, map selection, fleet/analytics views and a successful exact risk query, with no page errors.
+The preserved dark HTTP dashboard displays the real event engine, fleet positions, inventory, bookings, route cost, actual progress and Bayesian overlay. The additional Streamlit interface uses the same authoritative Tower, route planner, dispatcher and Bayesian inference services; it adds a readable map/risk view, fleet schedule and saved comparison table without duplicating simulation logic. Configuration, rival algorithm, seed, day and execution controls apply on Reset. The existing dashboard Run, Pause, Resume and Step controls advance the same state used by the tools. Browser QA used headless Microsoft Edge: 529 grid cells, three vehicles, real playback, map selection, fleet/analytics views and a successful exact risk query, with no page errors.
 
 | Tool validation | Result |
 | --- | --- |
@@ -231,7 +231,7 @@ Invalid vehicle IDs, out-of-domain weather, zero event counts, unknown tools and
 | Local full regression | 252 | 0/0 | 0 |
 | Fresh install + checkout | 250 | 0/0 | 2 |
 
-The local SHA-256 inventory verifies all 277 files in the original OEL directory and the preserved copied inputs. Frozen shared contracts are unchanged. Fresh installation uses requirements-project.txt, adding pgmpy 1.1.2 without editing inherited requirements.txt. A clean checkout without private handouts skips exactly the two documented PDF-dependent integrity tests; all other cases still run. The report source, CSV/JSON evidence, environment freeze and launch commands are included with the submission.
+The local SHA-256 inventory verifies all 277 files in the original OEL directory and the preserved copied inputs. Frozen shared contracts are unchanged. Fresh installation uses requirements-project.txt, adding pgmpy 1.1.2 and Streamlit without editing inherited requirements.txt. Both dashboards call the same simulation services. A clean checkout without private handouts skips exactly the two documented PDF-dependent integrity tests; all other cases still run. The report source, CSV/JSON evidence, environment freeze and launch commands are included with the submission.
 
 The main unresolved limitation is physical service quality: the coarse CSP can allocate more work than its chosen routes can deliver on time. Rolling repair is heuristic and bounded; stress and mid-day allocations can remain partial. Nominal replay assumes a frozen rival, while stochastic execution revalidates events and may suffer repeated theft. BN training and road observations are synthetic; the risk model is not calibrated against observed fleet delays and does not generate extra physical delay. There is no configured LLM dispatcher and no full-fleet adversarial optimization.
 

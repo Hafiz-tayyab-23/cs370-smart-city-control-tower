@@ -19,6 +19,11 @@ Install: `python -m pip install -r requirements-project.txt`.
 
 Launch: `python -B -m control_tower.run_all serve` then open http://127.0.0.1:8765.
 
+Rubric-required Streamlit interface: `python -m streamlit run control_tower/dashboard/streamlit_app.py`.
+It uses the same `Tower`, dispatcher and Bayesian inference services, not a second simulator.
+
+Demonstration sequence and likely instructor questions: [../docs/demo_guide.md](../docs/demo_guide.md).
+
 Validate: `python -B validate_foundation.py`.
 
 Reproduce pipeline: `python -B tools/build_submission.py --reuse-task1` (explicitly retains original held-out games); omit the flag for the full Task 1 rerun.

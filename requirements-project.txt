@@ -1,3 +1,4 @@
 # Integrated Tasks 1-4, including report generation. Keep inherited requirements.txt byte-preserved.
 -r requirements.txt
 pgmpy==1.1.2
+streamlit>=1.49,<2
