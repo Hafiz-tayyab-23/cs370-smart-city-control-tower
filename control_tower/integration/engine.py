@@ -75,6 +75,8 @@ class Vehicle:
     busy_units: int = 0
     busy_intervals: list = field(default_factory=list)
     status: str = 'idle'
+    oel_delivered: frozenset = frozenset()
+    oel_stolen: frozenset = frozenset()
 
 
 class Tower:
@@ -126,6 +128,7 @@ class Tower:
             for saved in world.vehicles:
                 v = self.vehicles[saved.vehicle_id]
                 v.position, v.budget = saved.planning_state.position, saved.planning_state.budget
+                v.oel_delivered, v.oel_stolen = saved.planning_state.delivered, saved.planning_state.stolen
                 v.path, v.onboard = [v.position], sorted(saved.onboard_parcel_ids)
             entries = {e.parcel_id: e for e in world.inventory}
             if ledger is not None:
@@ -160,7 +163,7 @@ class Tower:
 
     def _state(self, v):
         # Original State remains immutable. Projection is for spatial legality only.
-        return State(v.position, frozenset(), frozenset(), v.budget, self.rival)
+        return State(v.position, v.oel_delivered, v.oel_stolen, v.budget, self.rival)
 
     def _available(self, v):
         return sorted((p for p in self.parcels.values() if p.status == 'depot'
@@ -170,6 +173,8 @@ class Tower:
             key=lambda p: (p.latest, p.earliest, p.parcel_id))
 
     def _load(self, v, initial=False, ids=None):
+        if v.position != self.city.start:
+            raise ValueError('Loading requires physical presence at the depot')
         items = self._available(v) if ids is None else [self.parcels[i] for i in ids]
         if initial and self.allocation is not None:
             items = [p for p in items if p.parcel_id in self.allocation_preloads]
@@ -459,7 +464,8 @@ class Tower:
             metrics=dict(requested=len(self.parcels), delivered=len(delivered), pending=len(self.parcels)-len(delivered), on_time=on_time,
                 on_time_rate=on_time/len(self.parcels), route_cost=sum(v.cost for v in self.vehicles.values()), interceptions=self.interceptions,
                 slips=self.slips, utilization=sum(max(0,min(end,self.tick)-start) for v in self.vehicles.values() for start,end in v.busy_intervals)/(3*max(1,self.tick))),
-            vehicles=[asdict(v) for v in self.vehicles.values()], parcels=[asdict(p) for p in self.parcels.values()],
+            vehicles=[dict(asdict(v),oel_delivered=sorted(v.oel_delivered),oel_stolen=sorted(v.oel_stolen))
+                      for v in self.vehicles.values()], parcels=[asdict(p) for p in self.parcels.values()],
             rival=self.rival, bookings=self.bookings, events=self.events, history=self.history, search_stats=self.search_stats,
             disruption=self.disruption_status, risk_overlay=self.risk_context.overlay(self.tick) if self.risk_context else None,
             solver_runs=self.solver_runs, allocation=self.allocation,

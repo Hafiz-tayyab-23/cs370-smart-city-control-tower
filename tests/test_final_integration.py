@@ -115,6 +115,32 @@ class LiveRiskTests(unittest.TestCase):
         self.assertEqual(t.solver_runs[-1]['tick'],480)
         t._invariants()
 
+    def test_real_risk_route_change(self):
+        t=Tower(Scenario(execution='nominal',disruptions=False))
+        context=CityRisk(t.city,1,t.scenario.seed)
+        planner=FleetRoutePlanner(t.problem,context)
+        start=t.problem.initial_state();goal=t.city.stops[3]
+        base=planner.leg(start,goal)
+        aware=planner.leg(start,goal,risk=context.model)
+        self.assertNotEqual(base.route,aware.route)
+        weighted=sum(t.city.cost(a,b)*(1+.96*context.probability(b)) for a,b in zip(base.route,base.route[1:]))
+        self.assertLess(aware.weighted_cost,weighted)
+        self.assertEqual(aware.travel_units,aware.base_cost)
+
+    def test_original_full_state_flags_retained(self):
+        t=Tower(Scenario(execution='nominal',disruptions=False))
+        world=t.world_snapshot()
+        vehicles=tuple(replace(v,planning_state=replace(v.planning_state,delivered=frozenset({0}),stolen=frozenset({1})))
+                       for v in world.vehicles)
+        copy=Tower(Scenario(execution='nominal',disruptions=False),world=replace(world,vehicles=vehicles),ledger=t.parcels.values())
+        self.assertEqual(copy._state(copy.vehicles['V0']).delivered,frozenset({0}))
+        self.assertEqual(copy._state(copy.vehicles['V0']).stolen,frozenset({1}))
+
+    def test_no_loading_away_from_depot(self):
+        t=Tower(Scenario(execution='nominal',disruptions=False))
+        v=t.vehicles['V0'];v.position=t.city.stops[0]
+        with self.assertRaises(ValueError):t._load(v)
+
     def test_real_dispatcher_validates_risk_domains(self):
         t=Tower(Scenario(execution='nominal',disruptions=False))
         self.assertTrue(dispatch(t,parse_command('query_risk weather=rain'))['ok'])

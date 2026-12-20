@@ -31,6 +31,9 @@ def compare(days=10, seed=1537985, trace_dir=None, algorithm='alpha_beta'):
     if type(days) is not int or not 2 <= days <= 100:
         raise ValueError('days must be an integer from 2 to 100')
     configs = {name:[] for name in ('C0','C1','C2')}
+    root=Path(__file__).resolve().parents[2]
+    sources=list((root/'control_tower').rglob('*.py'))
+    source_hashes={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
     started = perf_counter()
     for day in range(days):
         for name,runs in configs.items():
@@ -83,10 +86,11 @@ def compare(days=10, seed=1537985, trace_dir=None, algorithm='alpha_beta'):
         if all(r['metrics'] is not None for r in configs[a]+configs[b]):
             paired[f'{a}-{b}']={key:interval([x['metrics'][key]-y['metrics'][key]
                 for x,y in zip(configs[a],configs[b])]) for key in ('on_time_rate','route_cost','interceptions')}
-    root=Path(__file__).resolve().parents[2]
-    sources=list((root/'control_tower').rglob('*.py'))
+    final_hashes={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
+    if source_hashes != final_hashes:
+        raise RuntimeError('Source files changed during the experiment; rerun on a stable tree')
     return dict(group_stamp=STAMP,schema_version=2,policy_version='final-v1',python_version=platform.python_version(),
-        source_sha256={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
+        source_sha256=source_hashes,sources_stable=True,
         policy='Paired day/seed/weather/slip streams; real Task 1 alpha-beta rival, Task 2 rolling CSP, Task 3 spatial BN costs',
         baseline_only=False,paired_comparison_complete=all(c['execution_errors']==0 for c in configurations.values()),
         runtime_seconds=perf_counter()-started,configurations=configurations,paired_differences=paired,
