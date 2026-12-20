@@ -1,0 +1,37 @@
+{
+  "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+  "phase": "1.6",
+  "tests": 252,
+  "inherited_tests": 88,
+  "project_tests": 164,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 2,
+  "skip_details": [
+    {
+      "test": "test_foundation.GridTests.test_original_files_unchanged",
+      "reason": "Required private academic PDF absent: OEL - Autonomous Delivery Agent.pdf, Project - Smart City Delivery Control Tower.pdf"
+    },
+    {
+      "test": "test_project.ProjectTests.test_original_inputs",
+      "reason": "Required private academic PDF absent: OEL - Autonomous Delivery Agent.pdf"
+    }
+  ],
+  "passed": 250,
+  "preserved_copied_files": 34,
+  "preserved_inputs_checked": 34,
+  "missing_private_pdfs": [
+    "OEL - Autonomous Delivery Agent.pdf",
+    "Project - Smart City Delivery Control Tower.pdf"
+  ],
+  "original_oel": {
+    "status": "not_available",
+    "reason": "Local-only original OEL inventory is absent"
+  },
+  "manifest_feasibility": "unverified",
+  "task_algorithms_implemented": true,
+  "fresh_install": true,
+  "pip_check": "passed",
+  "checkout_commit": "f8cf6d5600685a409f0f7c9b919cb687d62c2e8b",
+  "environment_lock": "requirements-project-lock.txt"
+}

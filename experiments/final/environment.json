@@ -1,0 +1,14 @@
+{
+  "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+  "python": "3.13.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.18.0",
+    "matplotlib": "3.10.7",
+    "pgmpy": "1.1.2",
+    "reportlab": "5.1.3",
+    "pypdf": "7.4.1"
+  },
+  "timing_note": "Measured on shared host with concurrent validation jobs; deterministic counts are the primary comparison"
+}

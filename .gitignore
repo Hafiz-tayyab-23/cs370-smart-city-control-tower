@@ -77,3 +77,5 @@ outputs/*
 # Local source inventory contains machine-specific paths and cache checksums.
 config/oel_source_snapshot.json
 docs/oel_preservation.txt
+# This is our generated report, not a private academic handout.
+!submission/final_report.pdf

@@ -1,0 +1,19 @@
+{
+  "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+  "passed": true,
+  "raw_traces_checked": 30,
+  "paired_days": 10,
+  "cpt_training_rows_checked": 2000,
+  "report_pages": 9,
+  "original_oel": {
+    "status": "unchanged",
+    "files": 277
+  },
+  "preserved_inputs": 36,
+  "shared_contracts": "unchanged",
+  "intervals": "recomputed from all raw runs; paired differences recomputed",
+  "post_export_changes": {
+    "control_tower/run_all.py": "Fixed duplicate group_stamp in the new schedule-only CLI path after comparison; compare path and simulation metrics unchanged. The source hash records the file actually used for the comparison.",
+    "control_tower/scheduling/replay.py": "Independent nominal validator now rejects a teleported origin before querying edge cost; not part of live simulation or allocation, so comparison metrics are unchanged."
+  }
+}
