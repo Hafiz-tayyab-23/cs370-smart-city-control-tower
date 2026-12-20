@@ -114,11 +114,10 @@ class TowerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             quote(t.problem,t._state(t.vehicles['V0']),t.city.stops[0],lambda _: float('nan'))
 
-    def test_missing_dependencies_fail_closed(self):
+    def test_integrated_configurations_are_available(self):
         for config in ('C1','C2'):
-            with self.assertRaises(DependencyUnavailable):
-                Scenario(configuration=config)
-        with self.assertRaises(DependencyUnavailable):
+            self.assertEqual(Scenario(configuration=config).configuration,config)
+        with self.assertRaises(ValueError):
             Scenario(risk_aware=True)
 
     def test_stress_not_outage_requirement(self):
@@ -248,8 +247,9 @@ class DispatcherTests(unittest.TestCase):
 
     def test_query_not_fabricated(self):
         result=dispatch(self.t,parse_command('query_risk weather=rain'))
-        self.assertFalse(result['ok'])
-        self.assertIn('unavailable',result['error'])
+        self.assertTrue(result['ok'])
+        self.assertGreater(result['result']['estimate']['probability_delay'],0)
+        self.assertEqual(result['result']['query']['model_revision'],'bn-risk-v1')
 
     def test_not_natural_language_llm(self):
         with self.assertRaises(ValueError):parse_command('Please make all parcels arrive on time')

@@ -17,6 +17,11 @@ def main():
         page.on('pageerror', lambda e:errors.append(str(e)))
         page.goto('http://127.0.0.1:8765', wait_until='networkidle')
         page.wait_for_selector('#citymap rect')
+        page.locator('#configuration').select_option('C2')
+        page.locator('#algorithm').select_option('alpha_beta')
+        page.locator('#reset').click()
+        expect(page.locator('#configuration-badge')).to_have_text('C2',timeout=60000)
+        page.locator('#risk').check()
         assert page.locator('#citymap rect.cell').count() == 529
         assert page.locator('#fleet-cards .fleet-card').count() == 3
         page.get_by_role('button',name='Step',exact=True).click()
@@ -37,9 +42,9 @@ def main():
         expect(page.locator('#historical-search')).to_be_visible()
         assert page.locator('#historical-search tbody tr').count() > 0
         page.get_by_role('button',name='Dispatcher',exact=False).click()
-        page.locator('#command').fill('plan_route V0 5 9')
+        page.locator('#command').fill('query_risk weather=rain rush_hour=yes')
         page.get_by_role('button',name='Execute',exact=True).click()
-        expect(page.locator('#command-result')).to_contain_text('group_stamp')
+        expect(page.locator('#command-result')).to_contain_text('probability_delay')
         page.screenshot(path=str(assets/'control-tower-dispatcher.png'),full_page=True)
         page.get_by_role('button',name='Operations',exact=False).first.click()
         page.set_viewport_size({'width':800,'height':1050})

@@ -40,7 +40,7 @@ def create_server(port=8765):
                     self.respond(self.tower.snapshot())
                 return
             if path == '/api/experiments':
-                artifact = Path(__file__).resolve().parents[2] / 'experiments/control_tower/baseline.json'
+                artifact = Path(__file__).resolve().parents[2] / 'experiments/final/comparison.json'
                 self.respond(json.loads(artifact.read_text()) if artifact.exists() else dict(group_stamp=STAMP, status='No experiment artifact available'))
                 return
             if path == '/api/task1':

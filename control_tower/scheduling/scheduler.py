@@ -41,6 +41,9 @@ class CspFleetScheduler:
 
     def solve(self, request: SchedulingRequest, *, planner: RoutePlanner,
               risk: RiskModel | None = None) -> SchedulingResult:
+        if planner is not None:
+            from .physical import solve_physical
+            return solve_physical(self, request, planner, risk)
         start = time.perf_counter()
 
         def finish(status: str, validation: ValidationReport, tried: int, remaining: int,

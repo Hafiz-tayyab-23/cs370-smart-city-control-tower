@@ -34,7 +34,7 @@
           ><span class="divider">/</span>Delivery operations
         </div>
         <div class="header-right">
-          <span class="badge">C0 BASELINE</span
+          <span class="badge" id="configuration-badge">C0 BASELINE</span
           ><span id="clock">SLOT 0 · 0000</span><span class="avatar">TZ</span>
         </div>
       </header>
@@ -50,12 +50,8 @@
         </div>
       </div>
       <div id="error" class="error" role="alert" hidden></div>
-      <div class="notice">
-        LIVE C0 ENGINE
-        <span
-          >Task 2 CSP and Task 3 Bayesian providers are unavailable. C1/C2 and
-          risk overlays remain blocked.</span
-        >
+      <div class="notice">LIVE INTEGRATED ENGINE
+        <span id="integration-note">C0 baseline / C1 real CSP / C2 CSP + Bayesian risk. Pending deliveries remain visible.</span>
       </div>
       <section class="kpis" id="kpis"></section>
       <section class="view" id="overview">
@@ -78,8 +74,7 @@
                 ><input id="traveled" type="checkbox" checked /> Traveled
                 path</label
               ><label
-                ><input id="risk" type="checkbox" disabled /> Risk
-                unavailable</label
+                ><input id="risk" type="checkbox" /> Bayesian risk</label
               ><select id="focus" aria-label="Select vehicle">
                 <option value="all">All vehicles</option>
                 <option>V0</option>
@@ -132,6 +127,11 @@
                   </select></label
                 >
                 <div class="form-divider">NEXT RESET CONFIGURATION</div>
+                <label class="field">Configuration<select id="configuration">
+                  <option value="C0">C0 / OEL baseline</option>
+                  <option value="C1">C1 / CSP scheduling</option>
+                  <option value="C2">C2 / CSP + Bayesian risk</option>
+                </select></label>
                 <label class="field"
                   >Rival policy<select id="algorithm">
                     <option value="reference">OEL reference blocker</option>
@@ -265,8 +265,7 @@
             <button id="load-experiments">Load saved results</button>
           </div>
           <div id="experiment-summary" class="integrity">
-            Load reproducible CLI results. C1/C2 comparisons require real
-            providers.
+            Load reproducible paired C0/C1/C2 measurements, including pending parcels.
           </div>
         </section>
         <section class="panel spaced">

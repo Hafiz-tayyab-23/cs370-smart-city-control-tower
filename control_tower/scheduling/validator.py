@@ -37,6 +37,10 @@ class FleetScheduleValidator:
 
     def validate(self, proposal: ScheduleProposal, request: SchedulingRequest, *,
                  planner: RoutePlanner, risk: RiskModel | None = None) -> ValidationReport:
+        if proposal.route_quotes or any(op.kind in (OperationKind.MOVE,OperationKind.HANDOVER)
+                                        for op in proposal.operations):
+            from .replay import replay
+            return replay(proposal,request,rules=self.rules,outage_slots=self.outage_slots)
         rules, cap = self.rules, self.rules.vehicle_capacity
         issues: set[str] = set()
         if proposal.world_revision != request.snapshot.revision:
@@ -98,14 +102,32 @@ class FleetScheduleValidator:
             expected.add((b.vehicle_id, OperationKind.TURNAROUND, t, t + rules.turnaround_units))
             expected.add((b.vehicle_id, OperationKind.LOAD, t + rules.turnaround_units, t + rules.reload_units))
         seen = set()
+        depot = load_city().start
+        seen_counts = {}
         for op in proposal.operations:
+            if op.vehicle_id not in caps:
+                issues.add('unknown_operation_vehicle')
+            if any(pid not in requests for pid in op.parcel_ids):
+                issues.add('unknown_operation_parcel')
             if op.kind in (OperationKind.UNLOAD, OperationKind.RECOVER):
                 issues.add('unsupported_operation_kind')
             elif op.kind in (OperationKind.TURNAROUND, OperationKind.LOAD):
+                if op.origin != depot or op.destination != depot:
+                    issues.add('service_operation_not_at_depot')
                 key = (op.vehicle_id, op.kind, op.start_tick, op.end_tick)
+                seen_counts[key] = seen_counts.get(key,0)+1
                 seen.add(key)
                 if key not in expected:
                     issues.add('service_operation_without_booking')
+                booking_start = op.start_tick if op.kind == OperationKind.TURNAROUND else op.start_tick-rules.turnaround_units
+                booking = next((b for b in proposal.reload_bookings if b.vehicle_id == op.vehicle_id
+                                and b.start_tick == booking_start),None)
+                if op.kind == OperationKind.LOAD and (booking is None or op.parcel_ids != booking.parcel_ids):
+                    issues.add('load_parcels_disagree_with_booking')
+                if op.kind == OperationKind.TURNAROUND and op.parcel_ids:
+                    issues.add('turnaround_has_parcels')
+        if any(count > 1 for count in seen_counts.values()):
+            issues.add('duplicate_service_operation')
         if expected - seen:
             issues.add('booking_without_service_operations')
 

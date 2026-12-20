@@ -2,7 +2,7 @@
 
 Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)
 """
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 import heapq
 import random
 from delivery.identity import STAMP
@@ -11,6 +11,10 @@ from control_tower.config import load_city, load_project
 from control_tower.settings import load_rules
 from control_tower.parcels import generate_parcels, random_stream, RandomStream
 from .routing import quote
+from .routing import FleetRoutePlanner
+from control_tower.contracts import (VehicleState, ParcelClass, FleetSchedule, ScheduleAssignment)
+from control_tower.shared import (WorldSnapshot, InventoryEntry, ParcelStatus, ScheduleOperation,
+    OperationKind, ScheduleProposal, ReloadBooking, RouteStatus)
 
 
 class DependencyUnavailable(ValueError):
@@ -39,8 +43,8 @@ class Scenario:
             raise ValueError('Flags must be booleans')
         if self.workload == 'stress' and (self.execution != 'nominal' or self.disruptions):
             raise ValueError('104-parcel stress experiment requires nominal execution without disruptions')
-        if self.configuration != 'C0' or self.risk_aware:
-            raise DependencyUnavailable('Real Task 2 CSP and Task 3 Bayesian providers are not installed; C1/C2 and risk-aware execution are blocked')
+        if self.risk_aware and self.configuration != 'C2':
+            raise ValueError('Risk-aware execution is configuration C2')
 
 
 @dataclass
@@ -80,7 +84,8 @@ class Tower:
     Events at a timestamp: disruptions, arrivals, handovers/services, rival, dispatch.
     Each shared rival reply follows the timestamp's movement batch, not each vehicle.
     """
-    def __init__(self, scenario: Scenario | None = None):
+    def __init__(self, scenario: Scenario | None = None, *, world=None, ledger=None,
+                 allocation=None, preload_ids=(), planner=None, forecast=False, outage_slots=None):
         self.scenario = scenario or Scenario()
         self.rules = load_rules()
         self.problem = DeliveryProblem(load_city())
@@ -102,12 +107,45 @@ class Tower:
         self.disruption_status = 'None active'
         self.history = []
         self._quotes = {}
+        self.forecast = forecast
+        self.world_revision = world.revision if world is not None else 0
+        self.operations, self.route_quotes, self.solver_runs = [], [], []
+        self.active_moves, self.active_handovers = {}, {}
+        self.allocation = allocation
+        self.allocation_preloads = set(preload_ids)
+        self.outage_slots = (frozenset({4,5}) if self.scenario.disruptions else frozenset()) if outage_slots is None else frozenset(outage_slots)
+        self.risk_context = None
+        self.risk_model = None
+        if self.scenario.configuration == 'C2':
+            from control_tower.risk.context import CityRisk
+            self.risk_context = CityRisk(self.city, self.scenario.day, self.scenario.seed)
+            self.risk_model = self.risk_context.model
+        self.planner = planner or FleetRoutePlanner(self.problem, self.risk_context)
+        if world is not None:
+            self.tick, self.revision, self.rival = world.tick, world.revision, world.rival_position
+            for saved in world.vehicles:
+                v = self.vehicles[saved.vehicle_id]
+                v.position, v.budget = saved.planning_state.position, saved.planning_state.budget
+                v.path, v.onboard = [v.position], sorted(saved.onboard_parcel_ids)
+            entries = {e.parcel_id: e for e in world.inventory}
+            if ledger is not None:
+                self.parcels = {p.parcel_id: replace(p) for p in ledger}
+            for p in self.parcels.values():
+                entry = entries[p.parcel_id]
+                p.status = {ParcelStatus.DEPOT:'depot', ParcelStatus.ONBOARD:'onboard',
+                            ParcelStatus.STOLEN:'stolen', ParcelStatus.DELIVERED:'delivered',
+                            ParcelStatus.PENDING_RELEASE:'pending_release'}[entry.status]
+                p.owner = entry.vehicle_id
+        if self.scenario.configuration != 'C0' and allocation is None:
+            self._refresh_allocation()
         if self.scenario.disruptions:
             for slot, kind in ((2, 'rush'), (3, 'swarm'), (4, 'outage'), (6, 'restore')):
                 self._push(slot * 240, 0, kind)
+        initial_preload = self.tick == 0 and not any(x.onboard for x in self.vehicles.values())
         for v in self.vehicles.values():
-            self._load(v, initial=True)
-            self._push(0, 50, 'dispatch', v.vehicle_id)
+            if initial_preload:
+                self._load(v, initial=True)
+            self._push(self.tick, 50, 'dispatch', v.vehicle_id)
         self.log('initialized', 'Day initialized; workload feasibility is unverified')
 
     def log(self, kind, description, vehicle=None, severity='info'):
@@ -127,11 +165,14 @@ class Tower:
     def _available(self, v):
         return sorted((p for p in self.parcels.values() if p.status == 'depot'
             and p.parcel_id not in self.reserved and p.parcel_class in v.capabilities
-            and p.release <= self.tick and (p.latest + 1) * 240 > self.tick),
+            and p.release <= self.tick and (p.latest + 1) * 240 > self.tick
+            and (self.allocation is None or self.allocation.get(p.parcel_id, (None,))[0] == v.vehicle_id)),
             key=lambda p: (p.latest, p.earliest, p.parcel_id))
 
     def _load(self, v, initial=False, ids=None):
         items = self._available(v) if ids is None else [self.parcels[i] for i in ids]
+        if initial and self.allocation is not None:
+            items = [p for p in items if p.parcel_id in self.allocation_preloads]
         for p in items:
             if len(v.onboard) >= 6:
                 break
@@ -140,6 +181,9 @@ class Tower:
             p.status, p.owner = 'onboard', v.vehicle_id
             v.onboard.append(p.parcel_id)
         if initial:
+            if v.onboard:
+                self.operations.append(ScheduleOperation(v.vehicle_id, OperationKind.LOAD, 0, 1,
+                    self.city.start, self.city.start, tuple(v.onboard)))
             self.log('preload', f'{len(v.onboard)} compatible parcels preloaded off clock', v.vehicle_id)
 
     def _book(self, v):
@@ -149,9 +193,11 @@ class Tower:
             v.status = 'idle'
             return
         for slot in range(self.tick // 240, 8):
-            if self.scenario.disruptions and slot in (4, 5):
+            if slot in self.outage_slots:
                 continue
             if slot in self.service_owners and self.service_owners[slot] != v.vehicle_id:
+                continue
+            if self.allocation is not None and sum(b['slot'] == slot for b in self.bookings) >= 2:
                 continue
             start = max(self.tick, slot * 240, max((b['end'] for b in self.bookings if b['slot'] == slot), default=slot * 240))
             if start + 36 > (slot + 1) * 240:
@@ -161,6 +207,9 @@ class Tower:
             self.service_owners[slot] = v.vehicle_id
             booking = dict(vehicle=v.vehicle_id, slot=slot, start=start, end=start + 36, parcels=ids)
             self.bookings.append(booking)
+            if start > self.tick:
+                self.operations.append(ScheduleOperation(v.vehicle_id, OperationKind.WAIT,
+                    self.tick, start, self.city.start, self.city.start))
             v.status = 'depot service queued'
             v.busy_units += start + 36 - self.tick
             v.busy_intervals.append((self.tick, start + 36))
@@ -183,6 +232,10 @@ class Tower:
             v.status = 'handover'
             v.busy_units += finish - self.tick
             v.busy_intervals.append((self.tick, finish))
+            if finish - self.tick > 2:
+                self.operations.append(ScheduleOperation(v.vehicle_id, OperationKind.WAIT,
+                    self.tick, finish-2, v.position, v.position))
+            self.active_handovers[v.vehicle_id] = finish-2
             self._push(finish, 20, 'deliver', v.vehicle_id, p.parcel_id)
             return
         if cargo:
@@ -193,14 +246,19 @@ class Tower:
             self._book(v)
             return
         route = None
+        if self.planner.problem is not self.problem:
+            self.planner.problem = self.problem
+            self.planner.cache.clear()
+            self._quotes.clear()
         for goal in goals:
-            key = (v.position, v.budget, self.rival, goal)
+            key = (self._state(v), goal, self.tick // 240 if self.risk_context else 0, v.vehicle_id)
             if key not in self._quotes:
-                self._quotes[key] = quote(self.problem, self._state(v), goal)
+                self._quotes[key] = self.planner.leg(self._state(v), goal,
+                    revision=self.world_revision, tick=self.tick, vehicle_id=v.vehicle_id, risk=self.risk_model)
             route = self._quotes[key]
-            if route is not None:
+            if route.status == RouteStatus.SUCCESS:
                 break
-        if route is None or len(route.cells) < 2:
+        if route is None or route.status != RouteStatus.SUCCESS or len(route.route) < 2:
             # Retry only if the rival causes the blockage, not a permanent toll/terrain trap.
             without_rival = any(self.problem.tolls.get(p, 0) <= v.budget for p in self.city.neighbors(v.position))
             legal = self.problem.actions(self._state(v))
@@ -215,8 +273,9 @@ class Tower:
                 # A remote chokepoint is not permission for extra rival turns.
                 self._push((self.tick // 240 + 1) * 240, 50, 'retry', v.vehicle_id)
             return
-        v.planned = list(route.cells)
-        target = route.cells[1]
+        self.route_quotes.append(route)
+        v.planned = list(route.route)
+        target = route.route[1]
         v.attempts += 1
         duration = int(self.city.cost(v.position, target))
         slipped = False
@@ -233,6 +292,7 @@ class Tower:
         v.status = 'moving'
         v.busy_units += duration
         v.busy_intervals.append((self.tick, self.tick + duration))
+        self.active_moves[v.vehicle_id] = (self.tick, v.position)
         self._push(self.tick + duration, 10, 'arrive', v.vehicle_id, (target, slipped))
 
     def _rival_move(self):
@@ -282,6 +342,9 @@ class Tower:
                 self.slips += 1
                 self.log('slip', f'Lateral slip toward {target}; replanning from full current budget and ledger', vehicle_id, 'warning')
             if target in self.problem.actions(self._state(v)):
+                start, origin = self.active_moves.pop(vehicle_id, (tick-1, v.position))
+                self.operations.append(ScheduleOperation(vehicle_id, OperationKind.MOVE,
+                    start, tick, origin, target))
                 v.cost += self.city.cost(v.position, target)
                 fee = self.problem.tolls.get(target, 0)
                 v.budget -= fee
@@ -298,6 +361,9 @@ class Tower:
         elif kind == 'deliver':
             p = self.parcels[data]
             if p.status == 'onboard' and p.owner == vehicle_id and p.destination == v.position:
+                self.operations.append(ScheduleOperation(vehicle_id, OperationKind.HANDOVER,
+                    self.active_handovers.pop(vehicle_id, max(0, tick-2)), tick,
+                    v.position, v.position, (p.parcel_id,)))
                 p.status, p.completed = 'delivered', tick
                 v.onboard.remove(p.parcel_id)
                 v.completed += 1
@@ -313,6 +379,13 @@ class Tower:
                     p.status, p.owner = 'depot', None
                     self.log('recovery', f'{p.parcel_id} recovered to depot inventory', vehicle_id)
         elif kind == 'loaded':
+            start = data['start']
+            if data['parcels']:
+                self.operations.extend((
+                    ScheduleOperation(vehicle_id, OperationKind.TURNAROUND, start, start+24,
+                        self.city.start, self.city.start),
+                    ScheduleOperation(vehicle_id, OperationKind.LOAD, start+24, start+36,
+                        self.city.start, self.city.start, tuple(data['parcels']))))
             self.reserved.difference_update(data['parcels'])
             self._load(v, ids=data['parcels'])
             v.status = 'ready'
@@ -346,7 +419,10 @@ class Tower:
         return True
 
     def reschedule(self):
-        self.log('reschedule', 'C0 greedy dispatch refreshed; not a CSP reschedule')
+        if self.scenario.configuration != 'C0':
+            self._refresh_allocation()
+        self.log('reschedule', 'C0 greedy dispatch refreshed' if self.scenario.configuration == 'C0'
+                 else 'CSP reallocated actual depot stock; onboard ownership and in-flight events preserved')
         for v in self.vehicles.values():
             if v.status in ('idle', 'service unavailable', 'blocked'):
                 v.status = 'ready'
@@ -376,13 +452,49 @@ class Tower:
 
     def snapshot(self):
         delivered = [p for p in self.parcels.values() if p.status == 'delivered']
-        on_time = sum(p.earliest * 240 <= p.completed < (p.latest + 1) * 240 for p in delivered)
+        on_time = sum(p.earliest * 240 <= p.completed < (p.latest + 1) * 240
+                      for p in delivered if p.completed is not None)
         return dict(group_stamp=STAMP, scenario=asdict(self.scenario), tick=self.tick, slot=min(7, self.tick // 240),
-            revision=self.revision, status=self.status, capabilities=dict(C0='available', C1='Task 2 missing', C2='Tasks 2 and 3 missing', llm='unavailable; deterministic commands only'),
+            revision=self.revision, status=self.status, capabilities=dict(C0='available', C1='CSP rolling allocation', C2='CSP + Bayesian spatial risk', llm='unavailable; deterministic commands only'),
             metrics=dict(requested=len(self.parcels), delivered=len(delivered), pending=len(self.parcels)-len(delivered), on_time=on_time,
                 on_time_rate=on_time/len(self.parcels), route_cost=sum(v.cost for v in self.vehicles.values()), interceptions=self.interceptions,
                 slips=self.slips, utilization=sum(max(0,min(end,self.tick)-start) for v in self.vehicles.values() for start,end in v.busy_intervals)/(3*max(1,self.tick))),
             vehicles=[asdict(v) for v in self.vehicles.values()], parcels=[asdict(p) for p in self.parcels.values()],
             rival=self.rival, bookings=self.bookings, events=self.events, history=self.history, search_stats=self.search_stats,
-            disruption=self.disruption_status, risk_overlay=None,
+            disruption=self.disruption_status, risk_overlay=self.risk_context.overlay(self.tick) if self.risk_context else None,
+            solver_runs=self.solver_runs, allocation=self.allocation,
+            physical_operations=[asdict(op) for op in self.operations],
             city=dict(grid=self.city.grid.tolist(), depot=self.city.start, stops=self.city.stops, tolls=list(self.problem.tolls.items())))
+
+    def world_snapshot(self):
+        statuses = {'depot':ParcelStatus.DEPOT, 'onboard':ParcelStatus.ONBOARD,
+                    'stolen':ParcelStatus.STOLEN, 'delivered':ParcelStatus.DELIVERED,
+                    'pending_release':ParcelStatus.PENDING_RELEASE}
+        return WorldSnapshot(self.tick, self.revision,
+            tuple(VehicleState(v.vehicle_id, 6, frozenset(map(ParcelClass, v.capabilities)),
+                self._state(v), frozenset(v.onboard)) for v in self.vehicles.values()), self.rival,
+            tuple(InventoryEntry(p.parcel_id, statuses[p.status],
+                p.owner if p.status in ('onboard','stolen') else None) for p in self.parcels.values()))
+
+    def _refresh_allocation(self):
+        from control_tower.scheduling.live import allocate
+        result = allocate(self.world_snapshot(), self.parcels.values(), seed=self.scenario.seed+self.scenario.day,
+            outage_slots=self.outage_slots,reserved_ids=frozenset(self.reserved))
+        locked = {pid:value for pid,value in (self.allocation or {}).items() if pid in self.reserved}
+        self.allocation = {**locked,**{pid:(vid, slot) for pid,vid,slot,_ in result.assignments}}
+        self.allocation_preloads = {pid for pid,_,_,pre in result.assignments if pre}
+        self.solver_runs.append(dict(tick=self.tick, status=result.status, attempts=result.attempts,
+            runtime_seconds=result.seconds, pending=list(result.pending), source='Task 2 backtracking/MRV/forward checking'))
+        self.log('schedule', f'CSP {result.status}: {len(result.assignments)} depot parcels allocated; '
+                 f'{len(result.pending)} pending; {result.attempts} attempts')
+
+    def proposal(self):
+        assignments = tuple(ScheduleAssignment(p.parcel_id, p.owner or next(
+            v.vehicle_id for v in self.vehicles.values() if any(op.kind == OperationKind.HANDOVER
+            and p.parcel_id in op.parcel_ids and op.vehicle_id == v.vehicle_id for op in self.operations)),
+            p.completed // 240) for p in self.parcels.values() if p.completed is not None
+            and any(op.kind == OperationKind.HANDOVER and p.parcel_id in op.parcel_ids for op in self.operations))
+        bookings = tuple(ReloadBooking(b['vehicle'], b['start'], tuple(b['parcels']))
+                         for b in self.bookings if b['parcels'] and b['end'] < 1920)
+        return ScheduleProposal(self.world_revision, FleetSchedule(assignments),
+                               tuple(self.operations), bookings, tuple(self.route_quotes))

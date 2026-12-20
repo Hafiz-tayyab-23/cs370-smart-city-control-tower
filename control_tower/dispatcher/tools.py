@@ -3,6 +3,7 @@
 Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)
 """
 import shlex
+import json
 from delivery.identity import STAMP
 from control_tower.integration.routing import quote
 
@@ -30,11 +31,14 @@ def dispatch(tower, request):
             destination = arguments['destination']
             if vehicle is None or len(destination) != 2 or any(type(x) is not int for x in destination):
                 raise ValueError('Valid vehicle ID and integer [row, column] required')
-            result = quote(tower.problem, tower._state(vehicle), tuple(destination))
-            if result is None:
+            result = tower.planner.leg(tower._state(vehicle), tuple(destination),
+                revision=tower.revision, tick=tower.tick, vehicle_id=vehicle.vehicle_id, risk=tower.risk_model)
+            from control_tower.shared import RouteStatus
+            if result.status != RouteStatus.SUCCESS:
                 raise ValueError('No current budget-feasible route')
             from dataclasses import asdict
-            result = asdict(result)
+            result = json.loads(json.dumps(asdict(result),default=sorted))
+            result['assumption'] = 'Nominal frozen rival; actual arrivals and handovers revalidated'
         elif tool == 'simulate':
             if not 1 <= arguments['events'] <= 500:
                 raise ValueError('events must be between 1 and 500')
@@ -42,11 +46,17 @@ def dispatch(tower, request):
             result = tower.snapshot()['metrics']
         elif tool == 'reschedule':
             tower.reschedule()
-            result = {'policy': 'C0 greedy dispatch; no CSP provider installed'}
+            result = {'policy': 'C0 greedy' if tower.scenario.configuration == 'C0' else 'live CSP',
+                      'solver_runs': tower.solver_runs[-1:]}
         else:
             if any(type(k) is not str or type(v) is not str or len(k) > 80 or len(v) > 80 for k, v in arguments['evidence'].items()):
                 raise ValueError('Evidence must contain short string names and values')
-            raise ValueError('Task 3 Bayesian provider unavailable; no inferred probability returned')
+            from control_tower.risk.context import default_model
+            from control_tower.interfaces import RiskQuery
+            from control_tower.risk.model import MODEL_REVISION
+            from dataclasses import asdict
+            result = asdict(default_model().query(RiskQuery(
+                tuple(sorted(arguments['evidence'].items())), 'exact', MODEL_REVISION)))
         return dict(ok=True, mode='deterministic command tool', tool=tool, result=result, group_stamp=STAMP)
     except (ValueError, TypeError) as error:
         return dict(ok=False, mode='deterministic command tool', error=str(error), group_stamp=STAMP)

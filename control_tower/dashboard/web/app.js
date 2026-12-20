@@ -67,6 +67,12 @@ function drawMap() {
       svg += `<rect class="cell" x="${23 + c * 24}" y="${23 + r * 24}" width="22" height="22" rx="2" fill="${t < 0 ? "#080f18" : terrain[t]}" data-tooltip="(${r}, ${c}) · ${t < 0 ? "obstacle" : names[t]}"/>`;
     }),
   );
+  if ($("risk").checked && state.risk_overlay) {
+    for (const road of state.risk_overlay) {
+      const [x,y]=point(road.cell);
+      svg += `<rect x="${x-11}" y="${y-11}" width="22" height="22" rx="2" fill="#e68455" opacity="${road.probability*.7}" data-tooltip="P(delay)=${road.probability.toFixed(3)} / seeded BN observations"/>`;
+    }
+  }
   for (const v of state.vehicles) {
     if (selected !== "all" && selected !== v.vehicle_id) continue;
     const color = colors[Number(v.vehicle_id.slice(1))];
@@ -159,6 +165,9 @@ function render() {
         `<div class="kpi"><span class="label">${label}</span><strong class="${c}">${value}</strong><small>${note}</small></div>`,
     )
     .join("");
+  $("configuration-badge").textContent=state.scenario.configuration;
+  $("risk").disabled=!state.risk_overlay;
+  $("integration-note").textContent=`${state.scenario.configuration} / ${state.solver_runs?.length || 0} real CSP solves / ${m.pending} pending. Synthetic Bayesian observations in C2; deterministic command mode.`;
   drawMap();
   $("fleet-cards").innerHTML = state.vehicles
     .map(
@@ -278,14 +287,14 @@ $("reset").onclick = () =>
       seed: Number($("seed").value),
       day: Number($("dayindex").value),
       workload: $("workload").value,
-      configuration: "C0",
+      configuration: $("configuration").value,
       execution: $("execution").value,
       algorithm: $("algorithm").value,
       disruptions: $("disruptions").checked,
       risk_aware: false,
     },
   });
-for (const id of ["planned", "traveled", "event-filter", "parcel-filter"])
+for (const id of ["planned", "traveled", "risk", "event-filter", "parcel-filter"])
   $(id).onchange = render;
 $("focus").onchange = () => {
   selected = $("focus").value;
@@ -324,19 +333,13 @@ $("load-experiments").onclick = async () => {
   try {
     const e = await api("/api/experiments");
     if (e.configurations) {
-      const c = e.configurations.C0;
-      $("experiment-summary").innerHTML =
-        `<p>C0 · ${c.completed_days} measured days · ${c.incomplete_delivery_days} days with pending deliveries · Student-t 95% intervals</p>` +
-        table(
-          ["Metric", "Mean", "95% confidence interval", "Days"],
-          Object.entries(c.summary).map(([k, v]) => [
-            k.replaceAll("_", " "),
-            v.mean.toFixed(2),
-            v.ci95.map((x) => x.toFixed(2)).join(" – "),
-            v.n,
-          ]),
-        ) +
-        `<p class="amber">${esc(e.configurations.C1.status)}<br>${esc(e.configurations.C2.status)}</p><small>These are baseline measurements, not a completed paired C0/C1/C2 comparison.</small>`;
+      $("experiment-summary").innerHTML = Object.entries(e.configurations).map(([name,c]) =>
+        `<p>${esc(name)} / ${c.completed_days} measured days / ${c.incomplete_delivery_days} with pending / ${c.execution_errors || 0} execution errors</p>` +
+        (c.summary ? table(["Metric","Mean","95% confidence interval","Days"],
+          ["on_time_rate","completion_rate","route_cost","interceptions","pending","runtime_seconds"].map(k=> {
+            const v=c.summary[k]; return [k, v.mean.toFixed(3),v.ci95?.map(x=>x.toFixed(3)).join(" - ") || "n/a",v.n];
+          })) : "Summary withheld because execution errors occurred")
+      ).join("") + "<small>Paired seeded days. All pending/failed days retained. Cost alone is not a service-quality measure.</small>";
     } else $("experiment-summary").textContent = e.status;
     const b = await api("/api/task1");
     $("historical-search")?.remove();

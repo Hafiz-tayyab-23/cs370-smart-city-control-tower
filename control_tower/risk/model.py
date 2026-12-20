@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from collections import Counter
 from itertools import product
+from math import isfinite
 import random
 from typing import Dict, Iterable, List, Mapping, Sequence, Tuple
 
@@ -169,10 +170,12 @@ def estimate_cpts(
 
 def risk_aware_cost(base_cost: float, p_delay: float, lam: float = RISK_LAMBDA) -> float:
     """Apply assigned risk-aware road cost formula: c * (1 + lambda * P(delay))."""
-    if base_cost < 0:
+    if not isfinite(base_cost) or base_cost < 0:
         raise ValueError("base_cost must be non-negative")
     if not (0.0 <= p_delay <= 1.0):
         raise ValueError("p_delay must be in [0, 1]")
+    if not isfinite(lam) or lam < 0:
+        raise ValueError('lambda must be finite and nonnegative')
     return float(base_cost) * (1.0 + float(lam) * float(p_delay))
 
 
@@ -278,6 +281,7 @@ class DeliveryRiskModel:
         self, target: str, evidence: Mapping[str, str]
     ) -> Dict[str, float]:
         """Exact posterior P(target | evidence) using pgmpy VariableElimination."""
+        evidence = self._validate_evidence(evidence.items())
         if target not in DOMAINS:
             raise ValueError(f"Unknown target node: {target!r}")
         if target in evidence:
@@ -300,6 +304,7 @@ class DeliveryRiskModel:
         seed: int | None = None,
     ) -> Tuple[Dict[str, float], int]:
         """Custom from-scratch rejection sampling over the estimated CPTs."""
+        evidence = self._validate_evidence(evidence.items())
         if target not in DOMAINS:
             raise ValueError(f"Unknown target node: {target!r}")
         if n_samples < 1:
