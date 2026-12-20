@@ -74,6 +74,10 @@ def replay(proposal, request, *, rules, outage_slots=frozenset(), require_comple
             issues.add('operation_overlap_or_outside_day')
         if op.origin != state.position:
             issues.add('operation_teleports')
+            # Do not ask City.cost about a fabricated edge after detecting a
+            # teleport; it raises before a structured INVALID report can return.
+            clocks[vid] = max(clocks[vid],op.end_tick)
+            continue
         duration = op.end_tick-op.start_tick
         if op.kind == K.MOVE:
             if op.parcel_ids or op.destination not in problem.actions(state):

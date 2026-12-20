@@ -54,6 +54,11 @@ class PhysicalTests(unittest.TestCase):
     def test_move_duration_and_budget_checked(self):
         ops=list(self.result.proposal.operations)
         i=next(i for i,op in enumerate(ops) if op.kind==OperationKind.MOVE)
+        teleported=list(ops)
+        teleported[i]=replace(ops[i],origin=(0,0))
+        report=self.check(replace(self.result.proposal,operations=tuple(teleported)))
+        self.assertEqual(report.status,ValidationStatus.INVALID)
+        self.assertIn('operation_teleports',report.issues)
         ops[i]=replace(ops[i],end_tick=ops[i].end_tick+1)
         self.assertEqual(self.check(replace(self.result.proposal,operations=tuple(ops))).status,ValidationStatus.INVALID)
 
