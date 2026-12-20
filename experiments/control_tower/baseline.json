@@ -1,0 +1,911 @@
+{
+  "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+  "schema_version": 1,
+  "policy_version": "task4-v1",
+  "python_version": "3.13.7",
+  "source_sha256": {
+    "engine.py": "f77060b93563a7526fbf510e807ed706c07de11c6d054a68ab5513713293eb02",
+    "routing.py": "72625e61dc89433aa05ef5c0f1dc55410567147fb0bb23e44dde2baad5c0f5c0",
+    "experiments.py": "ca0670873e5453f4650f972a1e34a4facb3ab702f2e695f3f6865e1a5aa10427"
+  },
+  "policy": "C0 earliest-deadline compatible fleet dispatch, budget-aware nominal routes; reference rival; stochastic execution",
+  "baseline_only": true,
+  "paired_comparison_complete": false,
+  "runtime_seconds": 128.6264398000203,
+  "configurations": {
+    "C0": {
+      "completed_days": 10,
+      "incomplete_delivery_days": 10,
+      "infeasibility_count": null,
+      "infeasibility_note": "C0 has no CSP certificate; pending deliveries retained",
+      "summary": {
+        "on_time": {
+          "mean": 21.3,
+          "ci95": [
+            15.758741193555386,
+            26.841258806444614
+          ],
+          "n": 10
+        },
+        "route_cost": {
+          "mean": 2761.6,
+          "ci95": [
+            2327.7864816852293,
+            3195.4135183147705
+          ],
+          "n": 10
+        },
+        "interceptions": {
+          "mean": 11,
+          "ci95": [
+            6.995983116918711,
+            15.004016883081288
+          ],
+          "n": 10
+        }
+      },
+      "runs": [
+        {
+          "day": 0,
+          "scenario": {
+            "seed": 1537985,
+            "day": 0,
+            "workload": "normal",
+            "configuration": "C0",
+            "execution": "stochastic",
+            "algorithm": "reference",
+            "disruptions": true,
+            "risk_aware": false
+          },
+          "status": "completed_with_pending",
+          "metrics": {
+            "requested": 62,
+            "delivered": 27,
+            "pending": 35,
+            "on_time": 20,
+            "on_time_rate": 0.3225806451612903,
+            "route_cost": 2427.0,
+            "interceptions": 11,
+            "slips": 122,
+            "utilization": 0.5885416666666666
+          },
+          "runtime_seconds": 17.704429000004893,
+          "bookings": [
+            {
+              "vehicle": "V0",
+              "slot": 0,
+              "start": 154,
+              "end": 190,
+              "parcels": [
+                "230e1f32:d0000:normal:p034",
+                "230e1f32:d0000:normal:p035",
+                "230e1f32:d0000:normal:p040",
+                "230e1f32:d0000:normal:p053",
+                "230e1f32:d0000:normal:p056",
+                "230e1f32:d0000:normal:p003"
+              ]
+            },
+            {
+              "vehicle": "V1",
+              "slot": 1,
+              "start": 240,
+              "end": 276,
+              "parcels": [
+                "230e1f32:d0000:normal:p002",
+                "230e1f32:d0000:normal:p006",
+                "230e1f32:d0000:normal:p008",
+                "230e1f32:d0000:normal:p012",
+                "230e1f32:d0000:normal:p041",
+                "230e1f32:d0000:normal:p004"
+              ]
+            },
+            {
+              "vehicle": "V1",
+              "slot": 3,
+              "start": 878,
+              "end": 914,
+              "parcels": [
+                "230e1f32:d0000:normal:p001",
+                "230e1f32:d0000:normal:p023",
+                "230e1f32:d0000:normal:p030",
+                "230e1f32:d0000:normal:p054",
+                "230e1f32:d0000:normal:p005",
+                "230e1f32:d0000:normal:p010"
+              ]
+            },
+            {
+              "vehicle": "V0",
+              "slot": 6,
+              "start": 1440,
+              "end": 1476,
+              "parcels": [
+                "230e1f32:d0000:normal:p013",
+                "230e1f32:d0000:normal:p014",
+                "230e1f32:d0000:normal:p022",
+                "230e1f32:d0000:normal:p036",
+                "230e1f32:d0000:normal:p044",
+                "230e1f32:d0000:normal:p045"
+              ]
+            }
+          ],
+          "event_count": 1334
+        },
+        {
+          "day": 1,
+          "scenario": {
+            "seed": 1537985,
+            "day": 1,
+            "workload": "normal",
+            "configuration": "C0",
+            "execution": "stochastic",
+            "algorithm": "reference",
+            "disruptions": true,
+            "risk_aware": false
+          },
+          "status": "completed_with_pending",
+          "metrics": {
+            "requested": 62,
+            "delivered": 31,
+            "pending": 31,
+            "on_time": 22,
+            "on_time_rate": 0.3548387096774194,
+            "route_cost": 2945.0,
+            "interceptions": 9,
+            "slips": 164,
+            "utilization": 0.8376736111111112
+          },
+          "runtime_seconds": 10.989238000009209,
+          "bookings": [
+            {
+              "vehicle": "V0",
+              "slot": 2,
+              "start": 637,
+              "end": 673,
+              "parcels": [
+                "230e1f32:d0001:normal:p040",
+                "230e1f32:d0001:normal:p046",
+                "230e1f32:d0001:normal:p047",
+                "230e1f32:d0001:normal:p050",
+                "230e1f32:d0001:normal:p003",
+                "230e1f32:d0001:normal:p004"
+              ]
+            },
+            {
+              "vehicle": "V2",
+              "slot": 3,
+              "start": 720,
+              "end": 756,
+              "parcels": [
+                "230e1f32:d0001:normal:p005",
+                "230e1f32:d0001:normal:p006",
+                "230e1f32:d0001:normal:p026",
+                "230e1f32:d0001:normal:p028",
+                "230e1f32:d0001:normal:p032",
+                "230e1f32:d0001:normal:p033"
+              ]
+            },
+            {
+              "vehicle": "V1",
+              "slot": 6,
+              "start": 1440,
+              "end": 1476,
+              "parcels": [
+                "230e1f32:d0001:normal:p025",
+                "230e1f32:d0001:normal:p042",
+                "230e1f32:d0001:normal:p043",
+                "230e1f32:d0001:normal:p052",
+                "230e1f32:d0001:normal:p054",
+                "230e1f32:d0001:rush:p000"
+              ]
+            },
+            {
+              "vehicle": "V0",
+              "slot": 7,
+              "start": 1680,
+              "end": 1716,
+              "parcels": [
+                "230e1f32:d0001:normal:p007",
+                "230e1f32:d0001:normal:p008",
+                "230e1f32:d0001:normal:p014",
+                "230e1f32:d0001:rush:p001",
+                "230e1f32:d0001:rush:p002",
+                "230e1f32:d0001:rush:p003"
+              ]
+            }
+          ],
+          "event_count": 1518
+        },
+        {
+          "day": 2,
+          "scenario": {
+            "seed": 1537985,
+            "day": 2,
+            "workload": "normal",
+            "configuration": "C0",
+            "execution": "stochastic",
+            "algorithm": "reference",
+            "disruptions": true,
+            "risk_aware": false
+          },
+          "status": "completed_with_pending",
+          "metrics": {
+            "requested": 62,
+            "delivered": 24,
+            "pending": 38,
+            "on_time": 21,
+            "on_time_rate": 0.3387096774193548,
+            "route_cost": 2748.0,
+            "interceptions": 20,
+            "slips": 146,
+            "utilization": 0.8737847222222223
+          },
+          "runtime_seconds": 12.600521800020942,
+          "bookings": [
+            {
+              "vehicle": "V1",
+              "slot": 1,
+              "start": 375,
+              "end": 411,
+              "parcels": [
+                "230e1f32:d0002:normal:p047",
+                "230e1f32:d0002:normal:p052",
+                "230e1f32:d0002:normal:p053",
+                "230e1f32:d0002:normal:p056",
+                "230e1f32:d0002:normal:p000",
+                "230e1f32:d0002:normal:p014"
+              ]
+            },
+            {
+              "vehicle": "V0",
+              "slot": 2,
+              "start": 522,
+              "end": 558,
+              "parcels": [
+                "230e1f32:d0002:normal:p043",
+                "230e1f32:d0002:normal:p051",
+                "230e1f32:d0002:normal:p018",
+                "230e1f32:d0002:normal:p027",
+                "230e1f32:d0002:normal:p031",
+                "230e1f32:d0002:normal:p038"
+              ]
+            },
+            {
+              "vehicle": "V2",
+              "slot": 3,
+              "start": 720,
+              "end": 756,
+              "parcels": [
+                "230e1f32:d0002:normal:p044",
+                "230e1f32:d0002:normal:p049",
+                "230e1f32:d0002:normal:p050",
+                "230e1f32:d0002:rush:p000",
+                "230e1f32:d0002:rush:p001",
+                "230e1f32:d0002:rush:p002"
+              ]
+            },
+            {
+              "vehicle": "V1",
+              "slot": 6,
+              "start": 1440,
+              "end": 1476,
+              "parcels": [
+                "230e1f32:d0002:normal:p025",
+                "230e1f32:d0002:normal:p026",
+                "230e1f32:d0002:rush:p004",
+                "230e1f32:d0002:normal:p020",
+                "230e1f32:d0002:normal:p022",
+                "230e1f32:d0002:normal:p023"
+              ]
+            },
+            {
+              "vehicle": "V0",
+              "slot": 7,
+              "start": 1680,
+              "end": 1716,
+              "parcels": [
+                "230e1f32:d0002:normal:p004",
+                "230e1f32:d0002:normal:p006",
+                "230e1f32:d0002:normal:p009",
+                "230e1f32:d0002:normal:p012",
+                "230e1f32:d0002:normal:p024",
+                "230e1f32:d0002:normal:p039"
+              ]
+            }
+          ],
+          "event_count": 1470
+        },
+        {
+          "day": 3,
+          "scenario": {
+            "seed": 1537985,
+            "day": 3,
+            "workload": "normal",
+            "configuration": "C0",
+            "execution": "stochastic",
+            "algorithm": "reference",
+            "disruptions": true,
+            "risk_aware": false
+          },
+          "status": "completed_with_pending",
+          "metrics": {
+            "requested": 62,
+            "delivered": 10,
+            "pending": 52,
+            "on_time": 9,
+            "on_time_rate": 0.14516129032258066,
+            "route_cost": 1754.0,
+            "interceptions": 20,
+            "slips": 93,
+            "utilization": 0.42690972222222223
+          },
+          "runtime_seconds": 15.848434299987275,
+          "bookings": [
+            {
+              "vehicle": "V1",
+              "slot": 1,
+              "start": 277,
+              "end": 313,
+              "parcels": [
+                "230e1f32:d0003:normal:p042",
+                "230e1f32:d0003:normal:p047",
+                "230e1f32:d0003:normal:p053",
+                "230e1f32:d0003:normal:p008",
+                "230e1f32:d0003:normal:p009",
+                "230e1f32:d0003:normal:p011"
+              ]
+            },
+            {
+              "vehicle": "V2",
+              "slot": 2,
+              "start": 480,
+              "end": 516,
+              "parcels": [
+                "230e1f32:d0003:normal:p017",
+                "230e1f32:d0003:normal:p048",
+                "230e1f32:d0003:normal:p000",
+                "230e1f32:d0003:normal:p040",
+                "230e1f32:d0003:normal:p041",
+                "230e1f32:d0003:normal:p046"
+              ]
+            },
+            {
+              "vehicle": "V1",
+              "slot": 3,
+              "start": 720,
+              "end": 756,
+              "parcels": [
+                "230e1f32:d0003:normal:p049",
+                "230e1f32:d0003:normal:p056",
+                "230e1f32:d0003:normal:p002",
+                "230e1f32:d0003:normal:p018",
+                "230e1f32:d0003:normal:p036",
+                "230e1f32:d0003:normal:p015"
+              ]
+            }
+          ],
+          "event_count": 991
+        },
+        {
+          "day": 4,
+          "scenario": {
+            "seed": 1537985,
+            "day": 4,
+            "workload": "normal",
+            "configuration": "C0",
+            "execution": "stochastic",
+            "algorithm": "reference",
+            "disruptions": true,
+            "risk_aware": false
+          },
+          "status": "completed_with_pending",
+          "metrics": {
+            "requested": 62,
+            "delivered": 11,
+            "pending": 51,
+            "on_time": 11,
+            "on_time_rate": 0.1774193548387097,
+            "route_cost": 2285.0,
+            "interceptions": 8,
+            "slips": 125,
+            "utilization": 0.44305555555555554
+          },
+          "runtime_seconds": 10.784416600014083,
+          "bookings": [
+            {
+              "vehicle": "V2",
+              "slot": 1,
+              "start": 273,
+              "end": 309,
+              "parcels": [
+                "230e1f32:d0004:normal:p041",
+                "230e1f32:d0004:normal:p049",
+                "230e1f32:d0004:normal:p051",
+                "230e1f32:d0004:normal:p055",
+                "230e1f32:d0004:normal:p001",
+                "230e1f32:d0004:normal:p013"
+              ]
+            }
+          ],
+          "event_count": 1419
+        },
+        {
+          "day": 5,
+          "scenario": {
+            "seed": 1537985,
+            "day": 5,
+            "workload": "normal",
+            "configuration": "C0",
+            "execution": "stochastic",
+            "algorithm": "reference",
+            "disruptions": true,
+            "risk_aware": false
+          },
+          "status": "completed_with_pending",
+          "metrics": {
+            "requested": 62,
+            "delivered": 29,
+            "pending": 33,
+            "on_time": 23,
+            "on_time_rate": 0.3709677419354839,
+            "route_cost": 3762.0,
+            "interceptions": 6,
+            "slips": 236,
+            "utilization": 0.8786458333333333
+          },
+          "runtime_seconds": 10.702602100005606,
+          "bookings": [
+            {
+              "vehicle": "V0",
+              "slot": 2,
+              "start": 501,
+              "end": 537,
+              "parcels": [
+                "230e1f32:d0005:normal:p035",
+                "230e1f32:d0005:normal:p046",
+                "230e1f32:d0005:normal:p048",
+                "230e1f32:d0005:normal:p009",
+                "230e1f32:d0005:normal:p014",
+                "230e1f32:d0005:normal:p015"
+              ]
+            },
+            {
+              "vehicle": "V2",
+              "slot": 3,
+              "start": 720,
+              "end": 756,
+              "parcels": [
+                "230e1f32:d0005:normal:p024",
+                "230e1f32:d0005:normal:p027",
+                "230e1f32:d0005:normal:p033",
+                "230e1f32:d0005:normal:p051",
+                "230e1f32:d0005:normal:p054",
+                "230e1f32:d0005:normal:p056"
+              ]
+            },
+            {
+              "vehicle": "V1",
+              "slot": 6,
+              "start": 1440,
+              "end": 1476,
+              "parcels": [
+                "230e1f32:d0005:normal:p025",
+                "230e1f32:d0005:normal:p042",
+                "230e1f32:d0005:normal:p049",
+                "230e1f32:d0005:normal:p028",
+                "230e1f32:d0005:normal:p052",
+                "230e1f32:d0005:rush:p000"
+              ]
+            },
+            {
+              "vehicle": "V2",
+              "slot": 7,
+              "start": 1871,
+              "end": 1907,
+              "parcels": [
+                "230e1f32:d0005:normal:p019",
+                "230e1f32:d0005:normal:p023",
+                "230e1f32:d0005:normal:p032",
+                "230e1f32:d0005:normal:p036",
+                "230e1f32:d0005:normal:p043",
+                "230e1f32:d0005:normal:p044"
+              ]
+            }
+          ],
+          "event_count": 2058
+        },
+        {
+          "day": 6,
+          "scenario": {
+            "seed": 1537985,
+            "day": 6,
+            "workload": "normal",
+            "configuration": "C0",
+            "execution": "stochastic",
+            "algorithm": "reference",
+            "disruptions": true,
+            "risk_aware": false
+          },
+          "status": "completed_with_pending",
+          "metrics": {
+            "requested": 62,
+            "delivered": 42,
+            "pending": 20,
+            "on_time": 34,
+            "on_time_rate": 0.5483870967741935,
+            "route_cost": 3045.0,
+            "interceptions": 4,
+            "slips": 143,
+            "utilization": 0.8397569444444445
+          },
+          "runtime_seconds": 11.789983900001971,
+          "bookings": [
+            {
+              "vehicle": "V0",
+              "slot": 1,
+              "start": 406,
+              "end": 442,
+              "parcels": [
+                "230e1f32:d0006:normal:p034",
+                "230e1f32:d0006:normal:p038",
+                "230e1f32:d0006:normal:p040",
+                "230e1f32:d0006:normal:p044",
+                "230e1f32:d0006:normal:p056",
+                "230e1f32:d0006:normal:p007"
+              ]
+            },
+            {
+              "vehicle": "V1",
+              "slot": 2,
+              "start": 480,
+              "end": 516,
+              "parcels": [
+                "230e1f32:d0006:normal:p019",
+                "230e1f32:d0006:normal:p003",
+                "230e1f32:d0006:normal:p010",
+                "230e1f32:d0006:normal:p014",
+                "230e1f32:d0006:normal:p022",
+                "230e1f32:d0006:normal:p024"
+              ]
+            },
+            {
+              "vehicle": "V2",
+              "slot": 3,
+              "start": 820,
+              "end": 856,
+              "parcels": [
+                "230e1f32:d0006:normal:p002",
+                "230e1f32:d0006:normal:p053",
+                "230e1f32:d0006:normal:p035",
+                "230e1f32:d0006:normal:p046",
+                "230e1f32:d0006:normal:p047",
+                "230e1f32:d0006:normal:p049"
+              ]
+            },
+            {
+              "vehicle": "V0",
+              "slot": 6,
+              "start": 1440,
+              "end": 1476,
+              "parcels": [
+                "230e1f32:d0006:rush:p000",
+                "230e1f32:d0006:rush:p001",
+                "230e1f32:d0006:rush:p002",
+                "230e1f32:d0006:rush:p003",
+                "230e1f32:d0006:normal:p001",
+                "230e1f32:d0006:normal:p021"
+              ]
+            },
+            {
+              "vehicle": "V1",
+              "slot": 7,
+              "start": 1680,
+              "end": 1716,
+              "parcels": [
+                "230e1f32:d0006:normal:p052",
+                "230e1f32:d0006:rush:p004",
+                "230e1f32:d0006:normal:p005",
+                "230e1f32:d0006:normal:p009",
+                "230e1f32:d0006:normal:p036",
+                "230e1f32:d0006:normal:p043"
+              ]
+            }
+          ],
+          "event_count": 1587
+        },
+        {
+          "day": 7,
+          "scenario": {
+            "seed": 1537985,
+            "day": 7,
+            "workload": "normal",
+            "configuration": "C0",
+            "execution": "stochastic",
+            "algorithm": "reference",
+            "disruptions": true,
+            "risk_aware": false
+          },
+          "status": "completed_with_pending",
+          "metrics": {
+            "requested": 62,
+            "delivered": 39,
+            "pending": 23,
+            "on_time": 32,
+            "on_time_rate": 0.5161290322580645,
+            "route_cost": 2872.0,
+            "interceptions": 13,
+            "slips": 145,
+            "utilization": 0.8755208333333333
+          },
+          "runtime_seconds": 9.386508499999763,
+          "bookings": [
+            {
+              "vehicle": "V2",
+              "slot": 1,
+              "start": 310,
+              "end": 346,
+              "parcels": [
+                "230e1f32:d0007:normal:p042",
+                "230e1f32:d0007:normal:p043",
+                "230e1f32:d0007:normal:p053",
+                "230e1f32:d0007:normal:p009",
+                "230e1f32:d0007:normal:p012",
+                "230e1f32:d0007:normal:p013"
+              ]
+            },
+            {
+              "vehicle": "V0",
+              "slot": 2,
+              "start": 480,
+              "end": 516,
+              "parcels": [
+                "230e1f32:d0007:normal:p004",
+                "230e1f32:d0007:normal:p006",
+                "230e1f32:d0007:normal:p008",
+                "230e1f32:d0007:normal:p010",
+                "230e1f32:d0007:normal:p023",
+                "230e1f32:d0007:normal:p036"
+              ]
+            },
+            {
+              "vehicle": "V1",
+              "slot": 3,
+              "start": 720,
+              "end": 756,
+              "parcels": [
+                "230e1f32:d0007:normal:p014",
+                "230e1f32:d0007:normal:p032",
+                "230e1f32:d0007:normal:p052",
+                "230e1f32:d0007:normal:p028",
+                "230e1f32:d0007:normal:p029",
+                "230e1f32:d0007:normal:p035"
+              ]
+            },
+            {
+              "vehicle": "V0",
+              "slot": 2,
+              "start": 602,
+              "end": 638,
+              "parcels": [
+                "230e1f32:d0007:normal:p047",
+                "230e1f32:d0007:normal:p050",
+                "230e1f32:d0007:normal:p051",
+                "230e1f32:d0007:rush:p000",
+                "230e1f32:d0007:rush:p001",
+                "230e1f32:d0007:rush:p002"
+              ]
+            },
+            {
+              "vehicle": "V2",
+              "slot": 6,
+              "start": 1440,
+              "end": 1476,
+              "parcels": [
+                "230e1f32:d0007:normal:p006",
+                "230e1f32:d0007:normal:p008",
+                "230e1f32:d0007:normal:p010",
+                "230e1f32:d0007:normal:p023",
+                "230e1f32:d0007:rush:p003",
+                "230e1f32:d0007:normal:p001"
+              ]
+            },
+            {
+              "vehicle": "V0",
+              "slot": 7,
+              "start": 1680,
+              "end": 1716,
+              "parcels": [
+                "230e1f32:d0007:normal:p002",
+                "230e1f32:d0007:normal:p005",
+                "230e1f32:d0007:normal:p007",
+                "230e1f32:d0007:normal:p022",
+                "230e1f32:d0007:normal:p026",
+                "230e1f32:d0007:normal:p031"
+              ]
+            }
+          ],
+          "event_count": 1460
+        },
+        {
+          "day": 8,
+          "scenario": {
+            "seed": 1537985,
+            "day": 8,
+            "workload": "normal",
+            "configuration": "C0",
+            "execution": "stochastic",
+            "algorithm": "reference",
+            "disruptions": true,
+            "risk_aware": false
+          },
+          "status": "completed_with_pending",
+          "metrics": {
+            "requested": 62,
+            "delivered": 25,
+            "pending": 37,
+            "on_time": 21,
+            "on_time_rate": 0.3387096774193548,
+            "route_cost": 3520.0,
+            "interceptions": 13,
+            "slips": 211,
+            "utilization": 0.9567708333333333
+          },
+          "runtime_seconds": 12.287741999985883,
+          "bookings": [
+            {
+              "vehicle": "V2",
+              "slot": 1,
+              "start": 442,
+              "end": 478,
+              "parcels": [
+                "230e1f32:d0008:normal:p023",
+                "230e1f32:d0008:normal:p027",
+                "230e1f32:d0008:normal:p030",
+                "230e1f32:d0008:normal:p040",
+                "230e1f32:d0008:normal:p047",
+                "230e1f32:d0008:normal:p005"
+              ]
+            },
+            {
+              "vehicle": "V0",
+              "slot": 2,
+              "start": 480,
+              "end": 516,
+              "parcels": [
+                "230e1f32:d0008:normal:p029",
+                "230e1f32:d0008:normal:p034",
+                "230e1f32:d0008:normal:p035",
+                "230e1f32:d0008:normal:p041",
+                "230e1f32:d0008:normal:p044",
+                "230e1f32:d0008:normal:p049"
+              ]
+            },
+            {
+              "vehicle": "V1",
+              "slot": 3,
+              "start": 720,
+              "end": 756,
+              "parcels": [
+                "230e1f32:d0008:normal:p003",
+                "230e1f32:d0008:normal:p020",
+                "230e1f32:d0008:normal:p021",
+                "230e1f32:d0008:normal:p024",
+                "230e1f32:d0008:normal:p025",
+                "230e1f32:d0008:normal:p046"
+              ]
+            },
+            {
+              "vehicle": "V0",
+              "slot": 6,
+              "start": 1440,
+              "end": 1476,
+              "parcels": [
+                "230e1f32:d0008:normal:p000",
+                "230e1f32:d0008:normal:p016",
+                "230e1f32:d0008:normal:p019",
+                "230e1f32:d0008:normal:p051",
+                "230e1f32:d0008:normal:p053",
+                "230e1f32:d0008:rush:p000"
+              ]
+            },
+            {
+              "vehicle": "V2",
+              "slot": 7,
+              "start": 1680,
+              "end": 1716,
+              "parcels": [
+                "230e1f32:d0008:rush:p001",
+                "230e1f32:d0008:rush:p002",
+                "230e1f32:d0008:rush:p003",
+                "230e1f32:d0008:normal:p001",
+                "230e1f32:d0008:normal:p004",
+                "230e1f32:d0008:normal:p006"
+              ]
+            }
+          ],
+          "event_count": 1964
+        },
+        {
+          "day": 9,
+          "scenario": {
+            "seed": 1537985,
+            "day": 9,
+            "workload": "normal",
+            "configuration": "C0",
+            "execution": "stochastic",
+            "algorithm": "reference",
+            "disruptions": true,
+            "risk_aware": false
+          },
+          "status": "completed_with_pending",
+          "metrics": {
+            "requested": 62,
+            "delivered": 25,
+            "pending": 37,
+            "on_time": 20,
+            "on_time_rate": 0.3225806451612903,
+            "route_cost": 2258.0,
+            "interceptions": 6,
+            "slips": 132,
+            "utilization": 0.6005208333333333
+          },
+          "runtime_seconds": 16.15782500000205,
+          "bookings": [
+            {
+              "vehicle": "V0",
+              "slot": 2,
+              "start": 518,
+              "end": 554,
+              "parcels": [
+                "230e1f32:d0009:normal:p039",
+                "230e1f32:d0009:normal:p044",
+                "230e1f32:d0009:normal:p045",
+                "230e1f32:d0009:normal:p046",
+                "230e1f32:d0009:normal:p049",
+                "230e1f32:d0009:normal:p003"
+              ]
+            },
+            {
+              "vehicle": "V1",
+              "slot": 3,
+              "start": 720,
+              "end": 756,
+              "parcels": [
+                "230e1f32:d0009:normal:p012",
+                "230e1f32:d0009:normal:p013",
+                "230e1f32:d0009:normal:p017",
+                "230e1f32:d0009:normal:p019",
+                "230e1f32:d0009:normal:p020",
+                "230e1f32:d0009:normal:p029"
+              ]
+            },
+            {
+              "vehicle": "V2",
+              "slot": 6,
+              "start": 1440,
+              "end": 1476,
+              "parcels": [
+                "230e1f32:d0009:normal:p010",
+                "230e1f32:d0009:normal:p038",
+                "230e1f32:d0009:normal:p041",
+                "230e1f32:d0009:normal:p052",
+                "230e1f32:d0009:rush:p000",
+                "230e1f32:d0009:rush:p001"
+              ]
+            }
+          ],
+          "event_count": 1247
+        }
+      ]
+    },
+    "C1": {
+      "completed_days": 0,
+      "status": "blocked: Task 2 CSP provider unavailable",
+      "summary": null
+    },
+    "C2": {
+      "completed_days": 0,
+      "status": "blocked: Tasks 2 and 3 providers unavailable",
+      "summary": null
+    }
+  }
+}

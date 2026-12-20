@@ -59,14 +59,14 @@ A clean clone can run the canonical command above without any academic PDFs. The
 
 Other tests that read PDFs generate their own temporary reports and run normally. The inherited test source, original checksum manifests and strict `verify_preserved_inputs()` function are unchanged. The runner never mocks checksums or fills in fake PDFs. Its always-on integrity guard verifies every non-PDF input and any PDF that is present, including when the other handout is missing. Missing/modified non-PDF inputs and corrupted, unreadable or non-file PDFs cause failure, not a skip. Raw unittest discovery and legacy runners remain strict; use `validate_foundation.py` for the documented fresh-clone policy.
 
-With Task 1 included, the canonical command discovers **173 tests: 88 inherited and 85 project**:
+With Tasks 1 and 4 included, the canonical command discovers **210 tests: 88 inherited and 122 project**:
 
 | Local handouts | Passed | Skipped | Failures/errors |
 |---|---:|---:|---:|
-| Both present and intact | 173 | 0 | 0 |
-| Neither present (clean clone) | 171 | 2 | 0 |
-| Only OEL PDF present and intact | 172 | 1 | 0 |
-| Only project PDF present and intact | 171 | 2 | 0 |
+| Both present and intact | 210 | 0 | 0 |
+| Neither present (clean clone) | 208 | 2 | 0 |
+| Only OEL PDF present and intact | 209 | 1 | 0 |
+| Only project PDF present and intact | 208 | 2 | 0 |
 
 The first two scenarios are validated with full runs; partial-presence and tampering scenarios have isolated regression coverage. `validation.json` includes missing filenames, checked-file counts, passed/skipped counts, and exact skip IDs/reasons. Skipped checks are never reported as passes. Nominal workload feasibility remains unverified regardless of test success.
 
@@ -77,4 +77,47 @@ To enable the original integrity checks, obtain the handouts privately from an a
 
 Their expected SHA-256 values are in `config/original_files.json`. Rerun the canonical command: when the required files are present, the original test methods run normally without wrapping or replacement. PDFs stay ignored; do not force-add them. `config/oel_source_snapshot.json` is a local-only inventory for verifying the sibling OEL when available; a fresh clone does not require that sibling repository.
 
-The original foundation inventory has 125 tests; Task 1 adds 48 tests, including artifact consistency checks. Absence of both handouts still produces exactly the two named skips. All 277 original OEL files remain unchanged. Task 1 is authorized on feature/rival-agent; Tasks 2–4 remain outside its scope.
+The original foundation inventory has 125 tests; Task 1 adds 48 tests and Task 4 adds 37. Absence of both handouts still produces exactly the two named skips. All 277 original OEL files remain unchanged. Task 4 work is isolated on feature/control-tower-integration; Tasks 2 and 3 remain separate teammate responsibilities.
+# Task 4: local operations control tower
+
+Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)
+
+Launch the actual fleet simulation and dashboard from the repository root:
+
+```powershell
+python -B -X utf8 -m control_tower.run_all serve
+```
+
+Open **http://127.0.0.1:8765**. Run/Pause/Resume/Step operate the event engine.
+Reset applies seed/day, algorithm, workload, execution and disruption changes.
+Stress requires nominal execution with disruptions unchecked. Select vehicles,
+inspect planned/actual routes, filter events, inspect the parcel ledger, and use
+the validated dispatcher commands. The server is a single local shared session;
+playback progresses while the dashboard is open. No frontend build is required.
+
+**Availability:** C0 is real earliest-deadline fleet dispatch with budget-aware
+routes, actual movement/slips, shared rival/theft, depot recovery and finite
+service bookings. Task 1 reference, Minimax and Alpha-Beta policies are connected.
+Task 2 CSP and Task 3 Bayesian implementations are absent; C1/C2, CSP rescheduling
+and inferred risk are blocked. The dispatcher is explicitly deterministic command
+mode, not an LLM. No substitute algorithms or fake probabilities are presented.
+
+```powershell
+# Nominal day, all actual events and the final ledger
+python -B -X utf8 -m control_tower.run_all simulate --nominal --output outputs/control_tower/day0.json
+# 104-parcel nominal stress baseline (not a CSP feasibility certificate)
+python -B -X utf8 -m control_tower.run_all simulate --nominal --stress --output outputs/control_tower/stress.json
+# Ten real C0 days; C1/C2 report blocked, never fabricated comparisons
+python -B -X utf8 -m control_tower.run_all compare --days 10 --output experiments/control_tower/baseline.json
+# Foundation, inherited OEL, Task 1 and Task 4 tests
+python -B -X utf8 validate_foundation.py
+# Optional browser QA with installed Microsoft Edge, server running
+python -m pip install -r requirements-ui-test.txt
+python -B -X utf8 tools/preview_control_tower.py
+```
+
+The original root `run_all.py` remains byte-preserved. Task4's orchestrator is
+`control_tower/run_all.py`. Runtime uses the foundation requirements; Playwright
+is optional testing tooling only. All experiments keep failed/pending days.
+See [Task 4 semantics and integration blockers](docs/task4_integration.md) and
+[actual browser screenshot](docs/assets/control-tower-operations.png).

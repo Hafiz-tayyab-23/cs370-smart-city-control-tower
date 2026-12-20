@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>City / Delivery Control Tower</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <aside class="nav">
+      <div class="brand">
+        <span class="brandmark">CT</span>
+        <div>CITY<span>CONTROL TOWER</span></div>
+      </div>
+      <div class="nav-caption">WORKSPACE / 230E1F32</div>
+      <nav>
+        <button class="active" data-view="overview">▦ &nbsp; Operations</button
+        ><button data-view="fleet">▤ &nbsp; Fleet & parcels</button
+        ><button data-view="analytics">◴ &nbsp; Analytics</button
+        ><button data-view="dispatcher">⌘ &nbsp; Dispatcher</button>
+      </nav>
+      <div class="nav-bottom">
+        <div class="online-dot"></div>
+        Local simulation<br /><small
+          >CS-370 · Assigned city<br />23 × 23 / 3 vehicles</small
+        >
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <span class="muted">Workspace</span
+          ><span class="divider">/</span>Delivery operations
+        </div>
+        <div class="header-right">
+          <span class="badge">C0 BASELINE</span
+          ><span id="clock">SLOT 0 · 0000</span><span class="avatar">TZ</span>
+        </div>
+      </header>
+      <div class="pagehead">
+        <div>
+          <div class="eyebrow">SMART CITY DELIVERY</div>
+          <h1>Operations control tower</h1>
+          <p>One city. A shared rival. Every movement accounted for.</p>
+        </div>
+        <div class="daybox">
+          SIMULATION DAY <strong id="day">01</strong
+          ><span id="status" class="badge">PAUSED</span>
+        </div>
+      </div>
+      <div id="error" class="error" role="alert" hidden></div>
+      <div class="notice">
+        LIVE C0 ENGINE
+        <span
+          >Task 2 CSP and Task 3 Bayesian providers are unavailable. C1/C2 and
+          risk overlays remain blocked.</span
+        >
+      </div>
+      <section class="kpis" id="kpis"></section>
+      <section class="view" id="overview">
+        <div class="workspace">
+          <section class="panel map-panel">
+            <div class="panel-title">
+              <div>
+                <h2>Live city</h2>
+                <small>230e1f32 · Global coordinates · Actual execution</small>
+              </div>
+              <span class="live"
+                ><i></i> <span id="map-status">PAUSED</span></span
+              >
+            </div>
+            <div class="map-toolbar">
+              <label
+                ><input id="planned" type="checkbox" checked /> Planned
+                route</label
+              ><label
+                ><input id="traveled" type="checkbox" checked /> Traveled
+                path</label
+              ><label
+                ><input id="risk" type="checkbox" disabled /> Risk
+                unavailable</label
+              ><select id="focus" aria-label="Select vehicle">
+                <option value="all">All vehicles</option>
+                <option>V0</option>
+                <option>V1</option>
+                <option>V2</option>
+              </select>
+            </div>
+            <div class="map-wrap">
+              <svg
+                id="citymap"
+                viewBox="0 0 620 620"
+                role="img"
+                aria-label="Interactive 23 by 23 delivery city"
+              ></svg>
+              <div id="tooltip" class="tooltip" hidden></div>
+            </div>
+            <div class="legend">
+              <span><i class="road"></i>Road</span
+              ><span><i class="grass"></i>Grass</span
+              ><span><i class="mud"></i>Mud</span
+              ><span><i class="ford"></i>Ford</span
+              ><span><i class="obstacle"></i>Blocked</span><span>◇ Depot</span
+              ><span>◎ Delivery</span><span class="amber">◆ Rival</span
+              ><span class="amber">T Toll</span>
+            </div>
+            <div id="disruption" class="map-footer"></div>
+          </section>
+          <aside class="right-panel">
+            <section class="panel">
+              <div class="panel-title">
+                <h2>Simulation controls</h2>
+                <span class="badge">EVENT ENGINE</span>
+              </div>
+              <div class="control-body">
+                <div class="buttonrow">
+                  <button id="run" class="primary">Run</button
+                  ><button id="pause">Pause</button
+                  ><button id="step">Step</button>
+                </div>
+                <div class="buttonrow">
+                  <button id="resume">Resume</button
+                  ><button id="reset">Reset scenario</button>
+                </div>
+                <label class="field"
+                  >Playback
+                  <select id="speed">
+                    <option value="1">1 event / tick</option>
+                    <option value="5" selected>5 events / tick</option>
+                    <option value="20">20 events / tick</option>
+                  </select></label
+                >
+                <div class="form-divider">NEXT RESET CONFIGURATION</div>
+                <label class="field"
+                  >Rival policy<select id="algorithm">
+                    <option value="reference">OEL reference blocker</option>
+                    <option value="alpha_beta">Alpha-Beta · 4 plies</option>
+                    <option value="minimax">Minimax · 4 plies</option>
+                  </select></label
+                >
+                <div class="field-pair">
+                  <label class="field"
+                    >Execution<select id="execution">
+                      <option value="stochastic">Stochastic</option>
+                      <option value="nominal">Nominal</option>
+                    </select></label
+                  ><label class="field"
+                    >Workload<select id="workload">
+                      <option value="normal">57 normal</option>
+                      <option value="stress">104 stress</option>
+                    </select></label
+                  >
+                </div>
+                <div class="field-pair">
+                  <label class="field"
+                    >Seed<input
+                      id="seed"
+                      type="number"
+                      value="1537985"
+                      min="0" /></label
+                  ><label class="field"
+                    >Day index<input
+                      id="dayindex"
+                      type="number"
+                      value="0"
+                      min="0"
+                  /></label>
+                </div>
+                <label class="checkline"
+                  ><input id="disruptions" type="checkbox" checked /> Scheduled
+                  disruptions</label
+                ><small class="hint"
+                  >Stress runs require nominal execution without disruptions.
+                  Apply changes with Reset.</small
+                >
+              </div>
+            </section>
+            <section class="panel fleet-compact">
+              <div class="panel-title">
+                <h2>Fleet status</h2>
+                <span class="muted">3 VEHICLES</span>
+              </div>
+              <div id="fleet-cards"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-title"><h2>Operational integrity</h2></div>
+              <div class="integrity">
+                6 parcels / vehicle · Persistent capacity<br />1 depot service
+                vehicle / slot<br />36 units / reload · No battery model<br /><span
+                  class="muted"
+                  >Nominal forecasts are checked at arrival.</span
+                >
+              </div>
+            </section>
+          </aside>
+        </div>
+        <div class="bottom-grid">
+          <section class="panel">
+            <div class="panel-title">
+              <div>
+                <h2>Live event stream</h2>
+                <small id="eventcount">Awaiting events</small>
+              </div>
+              <select id="event-filter" aria-label="Event filter">
+                <option value="all">All events</option>
+                <option value="delivery">Deliveries</option>
+                <option value="movement">Movement</option>
+                <option value="slip">Slips</option>
+                <option value="rival">Rival</option>
+                <option value="theft">Theft</option>
+                <option value="disruption">Disruptions</option>
+                <option value="depot">Depot</option>
+                <option value="blocked">Blocked</option>
+              </select>
+            </div>
+            <div id="events" class="events"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-title">
+              <h2>Delivery progress</h2>
+              <span class="muted">ACTUAL</span>
+            </div>
+            <div id="progresschart" class="chart"></div>
+            <div id="progress-note" class="chart-note"></div>
+          </section>
+        </div>
+      </section>
+      <section class="view" id="fleet" hidden>
+        <section class="panel">
+          <div class="panel-title">
+            <h2>Fleet operations</h2>
+            <span>Capacity and capabilities enforced at loading</span>
+          </div>
+          <div id="fleet-table"></div>
+        </section>
+        <section class="panel spaced">
+          <div class="panel-title">
+            <h2>Parcel ledger</h2>
+            <select id="parcel-filter">
+              <option value="all">All parcels</option>
+              <option>onboard</option>
+              <option>delivered</option>
+              <option>stolen</option>
+              <option>depot</option>
+            </select>
+          </div>
+          <div id="parcel-table"></div>
+        </section>
+      </section>
+      <section class="view" id="analytics" hidden>
+        <div class="analytics-grid">
+          <section class="panel">
+            <div class="panel-title"><h2>Route cost by vehicle</h2></div>
+            <div id="costchart" class="bars"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-title"><h2>Adversarial search</h2></div>
+            <div id="searchchart" class="integrity"></div>
+          </section>
+        </div>
+        <section class="panel spaced">
+          <div class="panel-title">
+            <h2>Measured experiments</h2>
+            <button id="load-experiments">Load saved results</button>
+          </div>
+          <div id="experiment-summary" class="integrity">
+            Load reproducible CLI results. C1/C2 comparisons require real
+            providers.
+          </div>
+        </section>
+        <section class="panel spaced">
+          <div class="panel-title"><h2>Current execution outcome</h2></div>
+          <div id="outcome" class="integrity"></div>
+        </section>
+      </section>
+      <section class="view" id="dispatcher" hidden>
+        <section class="panel">
+          <div class="panel-title">
+            <h2>Operations dispatcher</h2>
+            <span class="badge">DETERMINISTIC COMMAND MODE</span>
+          </div>
+          <div class="dispatch-body">
+            <h3>Validated tools. Explicit boundaries.</h3>
+            <p>
+              No LLM credentials are configured. This interface executes
+              structured commands; it does not interpret natural language with
+              an LLM.
+            </p>
+            <div class="examples">
+              <button data-command="plan_route V0 5 9">plan_route V0 5 9</button
+              ><button data-command="simulate 20">simulate 20</button
+              ><button data-command="reschedule">reschedule</button
+              ><button data-command="query_risk weather=rain">
+                query_risk weather=rain
+              </button>
+            </div>
+            <form id="command-form">
+              <input
+                id="command"
+                aria-label="Dispatcher command"
+                placeholder="Enter a supported command…"
+                autocomplete="off"
+              /><button class="primary">Execute</button>
+            </form>
+            <pre id="command-result" aria-live="polite">
+Ready. Tools: plan_route, simulate, reschedule, query_risk.</pre>
+          </div>
+        </section>
+      </section>
+      <footer>
+        Hafiz Muhammad Tayyab Zia · 501652 <span>/</span> Mursaleen Ahmad ·
+        534907 <span>/</span> Eesha Siddiqui · 501426
+      </footer>
+    </main>
+  </body>
+</html>

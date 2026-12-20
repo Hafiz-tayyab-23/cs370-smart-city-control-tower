@@ -1,0 +1,21 @@
+{
+  "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+  "phase": "1.6",
+  "tests": 210,
+  "inherited_tests": 88,
+  "project_tests": 122,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "skip_details": [],
+  "passed": 210,
+  "preserved_copied_files": 35,
+  "preserved_inputs_checked": 36,
+  "missing_private_pdfs": [],
+  "original_oel": {
+    "status": "unchanged",
+    "files": 277
+  },
+  "manifest_feasibility": "unverified",
+  "task_algorithms_implemented": true
+}

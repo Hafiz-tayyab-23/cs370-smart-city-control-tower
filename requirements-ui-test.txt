@@ -1,0 +1,2 @@
+# Optional browser QA only; dashboard runtime uses the existing Python environment.
+playwright>=1.50,<2
