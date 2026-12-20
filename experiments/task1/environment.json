@@ -1,0 +1,12 @@
+{
+  "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+  "python": "3.13.7",
+  "numpy": "2.3.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "benchmark_context": "Isolated complete searches before worker games; fresh evaluator per call; one warmup and four measured repetitions",
+  "heldout_context": "Four worker processes after an explicitly resumed three-pair checkpoint; paired deterministic streams",
+  "tooling_sha256": {
+    "tools/run_task1.py": "426eab842f0af7b39e0f0843d0ea53e2093d55d6f1eef119b544d01ed7f52d6c",
+    "tools/render_task1.py": "ed8050159c580bf54fe780140a3328fea5c82435b45c7a3b1e1ea7482360e4c5"
+  }
+}

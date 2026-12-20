@@ -1,0 +1,7 @@
+group_stamp,algorithm,outcome,n,count,rate,ci95_lower,ci95_upper
+Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426),minimax,win,30,14,0.4666666666666667,0.30232388907699753,0.638577003801267
+Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426),minimax,loss,30,0,0.0,0.0,0.11351339317396876
+Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426),minimax,draw_cutoff,30,16,0.5333333333333333,0.36142299619873297,0.6976761109230025
+Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426),alpha_beta,win,30,14,0.4666666666666667,0.30232388907699753,0.638577003801267
+Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426),alpha_beta,loss,30,0,0.0,0.0,0.11351339317396876
+Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426),alpha_beta,draw_cutoff,30,16,0.5333333333333333,0.36142299619873297,0.6976761109230025

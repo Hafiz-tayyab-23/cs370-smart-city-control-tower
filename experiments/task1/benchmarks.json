@@ -1,0 +1,419 @@
+{
+  "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+  "rows": [
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "state": "assigned_initial",
+      "position": [
+        5,
+        17
+      ],
+      "depth": 2,
+      "algorithm": "minimax",
+      "value": -2.849554981337927,
+      "action": [
+        5,
+        18
+      ],
+      "visited_nodes": 13,
+      "expanded_nodes": 4,
+      "evaluated_leaves": 9,
+      "cutoffs": 0,
+      "runtime_median_seconds": 0.003023650002432987,
+      "runtime_min_seconds": 0.002756400004727766,
+      "runtime_max_seconds": 0.004094099975191057,
+      "measured_repeats": 4
+    },
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "state": "assigned_initial",
+      "position": [
+        5,
+        17
+      ],
+      "depth": 2,
+      "algorithm": "alpha_beta",
+      "value": -2.849554981337927,
+      "action": [
+        5,
+        18
+      ],
+      "visited_nodes": 11,
+      "expanded_nodes": 4,
+      "evaluated_leaves": 7,
+      "cutoffs": 1,
+      "runtime_median_seconds": 0.0022194000048330054,
+      "runtime_min_seconds": 0.002064800006337464,
+      "runtime_max_seconds": 0.0025013999838847667,
+      "measured_repeats": 4
+    },
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "state": "assigned_initial",
+      "position": [
+        5,
+        17
+      ],
+      "depth": 4,
+      "algorithm": "minimax",
+      "value": -2.9428897345513367,
+      "action": [
+        4,
+        17
+      ],
+      "visited_nodes": 169,
+      "expanded_nodes": 49,
+      "evaluated_leaves": 120,
+      "cutoffs": 0,
+      "runtime_median_seconds": 0.04745539999566972,
+      "runtime_min_seconds": 0.03287070000078529,
+      "runtime_max_seconds": 0.07287609999184497,
+      "measured_repeats": 4
+    },
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "state": "assigned_initial",
+      "position": [
+        5,
+        17
+      ],
+      "depth": 4,
+      "algorithm": "alpha_beta",
+      "value": -2.9428897345513367,
+      "action": [
+        4,
+        17
+      ],
+      "visited_nodes": 55,
+      "expanded_nodes": 25,
+      "evaluated_leaves": 30,
+      "cutoffs": 14,
+      "runtime_median_seconds": 0.013337850003154017,
+      "runtime_min_seconds": 0.008436100004473701,
+      "runtime_max_seconds": 0.02076469999155961,
+      "measured_repeats": 4
+    },
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "state": "assigned_initial",
+      "position": [
+        5,
+        17
+      ],
+      "depth": 6,
+      "algorithm": "minimax",
+      "value": -2.7561683599419458,
+      "action": [
+        5,
+        18
+      ],
+      "visited_nodes": 1665,
+      "expanded_nodes": 509,
+      "evaluated_leaves": 1156,
+      "cutoffs": 0,
+      "runtime_median_seconds": 0.46831559999554884,
+      "runtime_min_seconds": 0.39532489998964593,
+      "runtime_max_seconds": 0.5178025000204798,
+      "measured_repeats": 4
+    },
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "state": "assigned_initial",
+      "position": [
+        5,
+        17
+      ],
+      "depth": 6,
+      "algorithm": "alpha_beta",
+      "value": -2.7561683599419458,
+      "action": [
+        5,
+        18
+      ],
+      "visited_nodes": 517,
+      "expanded_nodes": 218,
+      "evaluated_leaves": 299,
+      "cutoffs": 101,
+      "runtime_median_seconds": 0.11957944999448955,
+      "runtime_min_seconds": 0.10952880000695586,
+      "runtime_max_seconds": 0.14916070000617765,
+      "measured_repeats": 4
+    },
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "state": "greedy_reference_prefix_12",
+      "position": [
+        10,
+        18
+      ],
+      "depth": 2,
+      "algorithm": "minimax",
+      "value": 36.85878834160621,
+      "action": [
+        10,
+        17
+      ],
+      "visited_nodes": 23,
+      "expanded_nodes": 5,
+      "evaluated_leaves": 18,
+      "cutoffs": 0,
+      "runtime_median_seconds": 0.0067223999940324575,
+      "runtime_min_seconds": 0.005113899998832494,
+      "runtime_max_seconds": 0.008228299993788823,
+      "measured_repeats": 4
+    },
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "state": "greedy_reference_prefix_12",
+      "position": [
+        10,
+        18
+      ],
+      "depth": 2,
+      "algorithm": "alpha_beta",
+      "value": 36.85878834160621,
+      "action": [
+        10,
+        17
+      ],
+      "visited_nodes": 23,
+      "expanded_nodes": 5,
+      "evaluated_leaves": 18,
+      "cutoffs": 0,
+      "runtime_median_seconds": 0.006057650010916404,
+      "runtime_min_seconds": 0.005183900007978082,
+      "runtime_max_seconds": 0.009159100009128451,
+      "measured_repeats": 4
+    },
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "state": "greedy_reference_prefix_12",
+      "position": [
+        10,
+        18
+      ],
+      "depth": 4,
+      "algorithm": "minimax",
+      "value": 37.439192386560805,
+      "action": [
+        10,
+        17
+      ],
+      "visited_nodes": 367,
+      "expanded_nodes": 83,
+      "evaluated_leaves": 284,
+      "cutoffs": 0,
+      "runtime_median_seconds": 0.10286714999529067,
+      "runtime_min_seconds": 0.09031249998952262,
+      "runtime_max_seconds": 0.12477220001164824,
+      "measured_repeats": 4
+    },
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "state": "greedy_reference_prefix_12",
+      "position": [
+        10,
+        18
+      ],
+      "depth": 4,
+      "algorithm": "alpha_beta",
+      "value": 37.439192386560805,
+      "action": [
+        10,
+        17
+      ],
+      "visited_nodes": 210,
+      "expanded_nodes": 65,
+      "evaluated_leaves": 145,
+      "cutoffs": 25,
+      "runtime_median_seconds": 0.05693145000259392,
+      "runtime_min_seconds": 0.04903490000288002,
+      "runtime_max_seconds": 0.0840938999899663,
+      "measured_repeats": 4
+    },
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "state": "greedy_reference_prefix_12",
+      "position": [
+        10,
+        18
+      ],
+      "depth": 6,
+      "algorithm": "minimax",
+      "value": 37.02544502617801,
+      "action": [
+        10,
+        17
+      ],
+      "visited_nodes": 6823,
+      "expanded_nodes": 1471,
+      "evaluated_leaves": 5352,
+      "cutoffs": 0,
+      "runtime_median_seconds": 2.167079550010385,
+      "runtime_min_seconds": 2.0478424999746494,
+      "runtime_max_seconds": 2.2068915000127163,
+      "measured_repeats": 4
+    },
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "state": "greedy_reference_prefix_12",
+      "position": [
+        10,
+        18
+      ],
+      "depth": 6,
+      "algorithm": "alpha_beta",
+      "value": 37.02544502617801,
+      "action": [
+        10,
+        17
+      ],
+      "visited_nodes": 1989,
+      "expanded_nodes": 702,
+      "evaluated_leaves": 1287,
+      "cutoffs": 355,
+      "runtime_median_seconds": 0.6654749500012258,
+      "runtime_min_seconds": 0.5785557999915909,
+      "runtime_max_seconds": 0.7463165000081062,
+      "measured_repeats": 4
+    },
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "state": "greedy_reference_prefix_30",
+      "position": [
+        3,
+        7
+      ],
+      "depth": 2,
+      "algorithm": "minimax",
+      "value": 60.577319974483096,
+      "action": [
+        3,
+        6
+      ],
+      "visited_nodes": 21,
+      "expanded_nodes": 5,
+      "evaluated_leaves": 16,
+      "cutoffs": 0,
+      "runtime_median_seconds": 0.00676714998553507,
+      "runtime_min_seconds": 0.005613299988908693,
+      "runtime_max_seconds": 0.008598200016422197,
+      "measured_repeats": 4
+    },
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "state": "greedy_reference_prefix_30",
+      "position": [
+        3,
+        7
+      ],
+      "depth": 2,
+      "algorithm": "alpha_beta",
+      "value": 60.577319974483096,
+      "action": [
+        3,
+        6
+      ],
+      "visited_nodes": 15,
+      "expanded_nodes": 5,
+      "evaluated_leaves": 10,
+      "cutoffs": 2,
+      "runtime_median_seconds": 0.004245850010192953,
+      "runtime_min_seconds": 0.0030918999982532114,
+      "runtime_max_seconds": 0.005032299988670275,
+      "measured_repeats": 4
+    },
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "state": "greedy_reference_prefix_30",
+      "position": [
+        3,
+        7
+      ],
+      "depth": 4,
+      "algorithm": "minimax",
+      "value": 60.42949124432955,
+      "action": [
+        3,
+        8
+      ],
+      "visited_nodes": 320,
+      "expanded_nodes": 73,
+      "evaluated_leaves": 247,
+      "cutoffs": 0,
+      "runtime_median_seconds": 0.08128924999618903,
+      "runtime_min_seconds": 0.07355670002289116,
+      "runtime_max_seconds": 0.09470829999190755,
+      "measured_repeats": 4
+    },
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "state": "greedy_reference_prefix_30",
+      "position": [
+        3,
+        7
+      ],
+      "depth": 4,
+      "algorithm": "alpha_beta",
+      "value": 60.42949124432955,
+      "action": [
+        3,
+        8
+      ],
+      "visited_nodes": 116,
+      "expanded_nodes": 43,
+      "evaluated_leaves": 73,
+      "cutoffs": 21,
+      "runtime_median_seconds": 0.030304050000268035,
+      "runtime_min_seconds": 0.0259189999778755,
+      "runtime_max_seconds": 0.036502899980405346,
+      "measured_repeats": 4
+    },
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "state": "greedy_reference_prefix_30",
+      "position": [
+        3,
+        7
+      ],
+      "depth": 6,
+      "algorithm": "minimax",
+      "value": 60.82453653623783,
+      "action": [
+        3,
+        6
+      ],
+      "visited_nodes": 5135,
+      "expanded_nodes": 1175,
+      "evaluated_leaves": 3960,
+      "cutoffs": 0,
+      "runtime_median_seconds": 1.4966794499923708,
+      "runtime_min_seconds": 1.3787085000076331,
+      "runtime_max_seconds": 1.5844661000010092,
+      "measured_repeats": 4
+    },
+    {
+      "group_stamp": "Hafiz Muhammad Tayyab Zia (501652) | Mursaleen Ahmad (534907) | Eesha Siddiqui (501426)",
+      "state": "greedy_reference_prefix_30",
+      "position": [
+        3,
+        7
+      ],
+      "depth": 6,
+      "algorithm": "alpha_beta",
+      "value": 60.82453653623783,
+      "action": [
+        3,
+        6
+      ],
+      "visited_nodes": 1061,
+      "expanded_nodes": 386,
+      "evaluated_leaves": 675,
+      "cutoffs": 161,
+      "runtime_median_seconds": 0.3093189499777509,
+      "runtime_min_seconds": 0.28954989998601377,
+      "runtime_max_seconds": 0.3984532000031322,
+      "measured_repeats": 4
+    }
+  ]
+}
