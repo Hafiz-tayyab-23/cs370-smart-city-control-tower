@@ -257,11 +257,11 @@ The report discusses uncertainty, ethics, operational risks and possible improve
 
 ## Project team
 
-| Member | CMS ID | Primary responsibility |
-|---|---|---|
-| **Hafiz Muhammad Tayyab Zia** | 501652 | Task 1 adversarial search; Task 4 simulation, integration and dashboard |
-| **Mursaleen Ahmad** | 534907 | Task 2 fleet CSP scheduling |
-| **Eesha Siddiqui** | 501426 | Task 3 Bayesian delay-risk modeling |
+| Member | Primary responsibility |
+|---|---|
+| **Hafiz Muhammad Tayyab Zia** | Task 1 adversarial search; Task 4 simulation, integration and dashboard |
+| **Mursaleen Ahmad** | Task 2 fleet CSP scheduling |
+| **Eesha Siddiqui** | Task 3 Bayesian delay-risk modeling |
 
 **Course:** CS-370 — Artificial Intelligence, National University of Sciences and Technology (NUST).
 
